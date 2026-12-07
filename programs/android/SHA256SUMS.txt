@@ -1,1 +1,1 @@
-919c3bc92cf82853c634d25b46ccf4da5a4cbc813c54bdec592b329936f6f0f6  AnotherWorldbuilder_0.3.6_android.apk
+1da8b1d9d30ce25c2b0d4a71c89019d11e2bba868ed0a3538219fd9dba50f3c1  AnotherWorldbuilder_0.3.7_android.apk
