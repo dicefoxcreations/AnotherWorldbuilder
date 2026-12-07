@@ -33,7 +33,7 @@
 - **Versions:** everything is saved automatically; earlier versions can be viewed,
   deleted articles wait in the trash.
 - **Packages:** types and articles go from one world to another (*Options → Transfer*);
-  a browser extension can send in what you have there (*Options → Browser*).
+  a browser extension can send in what you have there (*Options → External access*).
 - **Writing together**, with visible cursors – see below for the ways to meet.
 - **On Linux, Windows and Android:** the same app everywhere, and the same server
   in it – started as *AW Server* it hosts worlds for the group on its own.
