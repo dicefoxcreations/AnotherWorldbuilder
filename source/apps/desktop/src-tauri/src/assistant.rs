@@ -277,7 +277,7 @@ fn read_line(reader: &mut BufReader<TcpStream>, line: &mut String) -> std::io::R
 }
 
 /// The tools that change a world — only for a connection let in to write.
-pub(crate) const WRITING: [&str; 4] = ["save_document", "create_document", "upload_image", "set_document_image"];
+pub(crate) const WRITING: [&str; 5] = ["save_document", "create_document", "upload_image", "set_document_image", "delete_image"];
 
 fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
     let _ = stream.set_read_timeout(Some(HELLO_WITHIN));
@@ -329,6 +329,8 @@ fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
         let tag: String = client.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '-' }).collect();
         let name = format!("assistant-{}-{id}", tag.trim_matches('-'));
         let mut line = String::new();
+        // What this connection uploaded — the only images it may delete again.
+        let mut uploaded: Vec<String> = Vec::new();
         loop {
             line.clear();
             match read_line(&mut reader, &mut line) {
@@ -347,7 +349,7 @@ fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
                 Ok(call) => {
                     let writes = WRITING.contains(&call.tool.as_str());
                     let done = match profile::store(app) {
-                        Ok(store) => tauri::async_runtime::block_on(run_tool(&store, grant, &name, &call.tool, call.args)),
+                        Ok(store) => tauri::async_runtime::block_on(run_tool(&store, grant, &name, &mut uploaded, &call.tool, call.args)),
                         Err(e) => Err(e),
                     };
                     {
@@ -466,7 +468,15 @@ async fn open_code(store: &Store, world: &str, id: &str) -> Answer<serde_json::V
     world_do(store, world, "document_open", serde_json::json!({ "article": id })).await
 }
 
-pub(crate) async fn run_tool(store: &Store, grant: Grant, session: &str, tool: &str, args: serde_json::Value) -> Answer<serde_json::Value> {
+/// Does one tool. `uploaded`: the images this connection put in — the only ones it may delete.
+pub(crate) async fn run_tool(
+    store: &Store,
+    grant: Grant,
+    session: &str,
+    uploaded: &mut Vec<String>,
+    tool: &str,
+    args: serde_json::Value,
+) -> Answer<serde_json::Value> {
     if WRITING.contains(&tool) && grant != Grant::Write {
         return Err(AppError("This connection was let in to read only. Ask for writing in the app: disconnect it and allow it again.".into()));
     }
@@ -577,6 +587,9 @@ pub(crate) async fn run_tool(store: &Store, grant: Grant, session: &str, tool: &
                 }
             };
             let id = world_do(store, &world, "image_put", serde_json::json!({ "name": name, "folder": folder, "data": data })).await?;
+            if let Some(id) = id.as_str() {
+                uploaded.push(id.to_string());
+            }
             Ok(serde_json::json!({ "image": id }))
         }
         "set_document_image" => {
@@ -600,6 +613,64 @@ pub(crate) async fn run_tool(store: &Store, grant: Grant, session: &str, tool: &
                 .ok_or_else(|| AppError("This document's type has no such image field.".into()))?;
             world_do(store, &world, "image_field_set", serde_json::json!({ "article": id, "field": field.key, "image": image })).await?;
             Ok(serde_json::json!({ "field": field.label, "image": image }))
+        }
+        "list_images" => {
+            let world = world_arg(store, &args)?;
+            let folders: Vec<serde_json::Value> =
+                serde_json::from_value(world_do(store, &world, "gallery_folders", serde_json::json!({})).await?).unwrap_or_default();
+            let folder_name = |id: &str| folders.iter().find(|f| f["id"] == id).and_then(|f| f["name"].as_str()).unwrap_or("").to_string();
+            let in_folder = match args.get("folder").and_then(|v| v.as_str()).map(str::trim).filter(|f| !f.is_empty()) {
+                None => None,
+                Some(asked) => Some(
+                    folders
+                        .iter()
+                        .find(|f| f["id"] == asked || f["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(asked)))
+                        .and_then(|f| f["id"].as_str())
+                        .map(str::to_string)
+                        .ok_or_else(|| AppError(format!("There is no gallery folder “{asked}”.")))?,
+                ),
+            };
+            let needle = args.get("query").and_then(|v| v.as_str()).unwrap_or("").trim().to_lowercase();
+            let limit = args.get("limit").and_then(|v| v.as_u64()).unwrap_or(100).clamp(1, 1000) as usize;
+            let images: Vec<serde_json::Value> = serde_json::from_value(world_do(store, &world, "gallery", serde_json::json!({})).await?)?;
+            let found: Vec<_> = images
+                .iter()
+                .filter(|i| in_folder.as_ref().is_none_or(|f| i["folder"].as_str() == Some(f.as_str())))
+                .filter(|i| needle.is_empty() || i["name"].as_str().unwrap_or("").to_lowercase().contains(&needle))
+                .take(limit)
+                .map(|i| {
+                    let used = i.get("used_in").or_else(|| i.get("usedIn")).and_then(|u| u.as_array()).cloned().unwrap_or_default();
+                    serde_json::json!({
+                        "id": i["id"],
+                        "name": i["name"],
+                        "folder": folder_name(i["folder"].as_str().unwrap_or("")),
+                        "width": i["width"],
+                        "height": i["height"],
+                        "bytes": i["size"],
+                        "uploaded": i["uploaded"],
+                        "used_in": used.iter().map(|u| u["name"].clone()).collect::<Vec<_>>(),
+                    })
+                })
+                .collect();
+            Ok(serde_json::json!(found))
+        }
+        "delete_image" => {
+            let world = world_arg(store, &args)?;
+            let image = text_arg(&args, "image")?;
+            if !uploaded.contains(&image) {
+                return Err(AppError("Only an image uploaded in this connection can be deleted here; others only in the app's gallery.".into()));
+            }
+            let images: Vec<serde_json::Value> = serde_json::from_value(world_do(store, &world, "gallery", serde_json::json!({})).await?)?;
+            if let Some(held) = images.iter().find(|i| i["id"] == image.as_str()) {
+                let used = held.get("used_in").or_else(|| held.get("usedIn")).and_then(|u| u.as_array()).cloned().unwrap_or_default();
+                if !used.is_empty() {
+                    let names: Vec<_> = used.iter().filter_map(|u| u["name"].as_str()).collect();
+                    return Err(AppError(format!("This image is used in {} — it stays.", names.join(", "))));
+                }
+            }
+            world_do(store, &world, "image_delete", serde_json::json!({ "images": [image] })).await?;
+            uploaded.retain(|i| *i != image);
+            Ok(serde_json::json!({ "deleted": image }))
         }
         "list_image_folders" => {
             let world = world_arg(store, &args)?;

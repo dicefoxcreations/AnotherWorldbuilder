@@ -109,6 +109,16 @@ Needs writing allowed in the app. Saved as a version the user can review and und
           "annotations": { "readOnlyHint": false, "destructiveHint": false } },
         { "name": "list_image_folders", "description": "The folders of a world's image gallery (id, name, parent). Only the game master sees them.",
           "inputSchema": schema(json!({ "world": world }), &["world"]), "annotations": { "readOnlyHint": true } },
+        { "name": "list_images", "description": "The images of a world's gallery: id, name, folder, size, when uploaded, and the documents that use each. Only the game master sees them all.",
+          "inputSchema": schema(json!({
+              "world": world,
+              "folder": { "type": "string", "description": "Only this gallery folder (name or id)." },
+              "query": { "type": "string", "description": "Part of the name." },
+              "limit": { "type": "integer", "description": "At most this many (default 100)." }
+          }), &["world"]), "annotations": { "readOnlyHint": true } },
+        { "name": "delete_image", "description": "Deletes an image uploaded in this same connection — to undo an upload. Other images, and one a document uses, stay. Needs writing allowed in the app.",
+          "inputSchema": schema(json!({ "world": world, "image": { "type": "string", "description": "The image's id (img:…), as upload_image gave it." } }), &["world", "image"]),
+          "annotations": { "readOnlyHint": false, "destructiveHint": true } },
         { "name": "upload_image", "description": "Uploads an image file from this device into the world's gallery; returns its id (img:…). Needs writing allowed in the app.",
           "inputSchema": schema(json!({
               "world": world,
