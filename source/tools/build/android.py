@@ -25,7 +25,9 @@ import tomllib
 import xml.etree.ElementTree as ET
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parents[2]
+# The folder it is started from, links not followed: started from a working
+# copy that links the sources in, it builds and tests there.
+ROOT = Path(__file__).absolute().parents[2]
 APP = ROOT / "apps/desktop"
 ANDROID = APP / "src-tauri/gen/android"
 BUILD = ROOT / "build/android"
