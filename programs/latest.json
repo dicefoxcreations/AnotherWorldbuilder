@@ -1,15 +1,15 @@
 {
-  "version": "0.3.6",
-  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**Changed**\n- *Options → External access* holds the AI tools, the browser extension and the test tools in one place, each with a switch and a line of state. The separate *Browser* area is gone.",
-  "pub_date": "2026-12-07T11:21:00.085Z",
+  "version": "0.3.7",
+  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**New**\n- AI tools connected through *Options → External access* can list a world's images — folder, size and the documents that use each — and delete an image they uploaded themselves in the same session, to undo it. Other images, and one a document uses, they cannot delete.",
+  "pub_date": "2026-12-07T13:09:41.997Z",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUWVjNG1CbzhDcUowSHd1cnFXK3dyVW9JaHZGdjh5L00rOTRGSER6WnBINTB2YXRmREdPZHN0NDI2VC9pWVRjWVptTTA3Q0pMSGlOcWZzaDMzK0twdFFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQwODM3CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNl9hbWQ2NC5BcHBJbWFnZQoxRjdGczZSOFkwVGZZQWVZZ1JHMit1RURvei9jVW9XZndsaVNMMHNQWkpsNW9QcCs5ZjFlR0xrZ2s2TURPS1h0Lzk1SWpMZXpVV1JIN0FYMjRhR29Edz09Cg==",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.6/AnotherWorldbuilder_0.3.6_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVNEZFFqeG91elNTNCtDU1dlZmRQeVBTNXh4SmhVSzVKWXlrcUtYMlZFa2VDbk9KODZIbUIvc0NXM0xrRFVJTDRPM25UM0tLZXFUYWxQcmJkR3lSNFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ2NjgwCWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuN19hbWQ2NC5BcHBJbWFnZQowaGZNMWtDWjNiaVpneWlxNXQ1YXBWOWRtTzBxUTRVUE4rd09wZ2liQS93U3UrZTZnb01XQnRxUlNsRW4wYlhkbERmUXVwYUtCOE1KVzdwZ25TMFdEZz09Cg==",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.7/AnotherWorldbuilder_0.3.7_amd64.AppImage"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVhjanpGVXNmRmVOMFpCVkpBbEtvdzBoUnpBc2hPS0d4Mmh6Ty80RWkrdFY2aEZ4R3Zxd05JRUdUbk5wOWhMbzFhVWpFc1pTNHBSbVNJbXQ0djRNTlFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQyNDQ4CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNl94NjQtc2V0dXAuZXhlCnFJTHBTVmJ0YjVLOGdScVg1RjU0cFNQZVY0ZlV5Z0QxNEUyRng4ZXlKd3VtRExEWDVSL0owSnlZMUZkcG5XbDQxdWpwSHZyUWpUMmNGaXgyTzRDOEN3PT0K",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.6/AnotherWorldbuilder_0.3.6_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUWNjOC81K1dGaVNaNFJFOHVqVGNoekJTMVJsS05XMnVVdDd1M0tpRTVuZVZmWlk0RUtRM1F3NVNPOU1sRU0xay94dzF0aEVpQjREMmgzNG1LaFhzeFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ4OTY5CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuN194NjQtc2V0dXAuZXhlCjF0MVUvQ0JTZTloOGFJUXozdzl3eXExMWlJZW9mMCs2TVlvNlBFYkNsOGZTUmdQVTFhK29UUlhnQjlhNXU1Z2RGeFRPd1ZwV2xTYUxuc1ZqT2oxa0FBPT0K",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.7/AnotherWorldbuilder_0.3.7_x64-setup.exe"
     }
   }
 }
