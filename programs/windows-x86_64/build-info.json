@@ -1,16 +1,16 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "target": "x86_64-pc-windows-msvc",
   "portable": false,
   "buildHost": "linux",
-  "commit": "f4c8c4dd5f73d1b8173b1633f3b5b20311237b07",
+  "commit": "c06ef38179110e18f75dd80acefecd940f61c322",
   "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
-  "node": "v26.13.1",
+  "node": "v26.14.0",
   "packages": [
     {
-      "name": "AnotherWorldbuilder_0.3.3_x64-setup.exe",
-      "bytes": 16160422,
-      "sha256": "cca5716be9b8878619efe63ef904c8b7b5e6f77df63e7c8ccfd964aec1a967b6"
+      "name": "AnotherWorldbuilder_0.3.4_x64-setup.exe",
+      "bytes": 16281447,
+      "sha256": "6440289e088a040fd5bb99af32f6dbabcec4b5b00cde8ec2ef2b478f16108d5c"
     }
   ]
 }
