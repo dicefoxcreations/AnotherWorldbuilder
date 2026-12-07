@@ -32,7 +32,7 @@ import time
 import zipfile
 
 # The folder it is started from, links not followed: started from a working
-# copy that links the sources in, it builds and tests there.
+# copy that links the sources in, it tests there (the builds follow the links).
 ROOT = Path(__file__).absolute().parents[2]
 PROGRAMS = ROOT.parent / "programs"
 APP = ROOT / "apps/desktop"
