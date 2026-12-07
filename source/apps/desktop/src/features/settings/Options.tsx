@@ -12,6 +12,7 @@ import { AboutArea } from "./AboutArea";
 import { UpdatesArea } from "./UpdatesArea";
 import { useUpdates } from "../../shared/Updates";
 import { BrowserArea } from "./BrowserArea";
+import { AccessArea } from "./AccessArea";
 import { TransferArea } from "./Transfer";
 import { BackupArea } from "../worlds/Backups";
 import { TrashArea } from "./TrashArea";
@@ -37,6 +38,7 @@ const AREAS = [
   { id: "keys", icon: "shortcuts", name: "Shortcuts", group: "device" },
   { id: "network", icon: "network", name: "Network", group: "device" },
   { id: "browser", icon: "browser", name: "Browser", group: "device" },
+  { id: "access", icon: "lock", name: "External access", group: "device" },
   { id: "storage", icon: "storage", name: "Storage", group: "device" },
   { id: "updates", icon: "updates", name: "Updates", group: "app" },
   { id: "about", icon: "about", name: "About", group: "app" },
@@ -88,7 +90,7 @@ export function Options({
   const areas = (world
     ? AREAS.filter((b) => (b.id !== "transfer" && b.id !== "trash") || world.isGm)
     : AREAS.filter((b) => b.group !== "world" || b.id === "dice").filter((b) => b.id !== "keys"))
-    .filter((b) => !isMobile || (b.id !== "browser" && b.id !== "keys"));
+    .filter((b) => !isMobile || (b.id !== "browser" && b.id !== "keys" && b.id !== "access"));
   const groupOf = (b: (typeof AREAS)[number]) => (world || b.group !== "world" ? GROUPS[b.group] : GROUPS.device);
 
   useEffect(() => {
@@ -133,6 +135,7 @@ export function Options({
         <div className="options-body">
           {area === "network" && <NetworkArea onChanged={onNetworkChanged} onError={onError} />}
           {area === "browser" && <BrowserArea onError={onError} />}
+          {area === "access" && <AccessArea onError={onError} />}
           {area === "storage" && <StorageArea onMoved={onStorageChanged} onError={onError} />}
           {area === "layout" && <AppearanceArea />}
           {area === "dice" && (

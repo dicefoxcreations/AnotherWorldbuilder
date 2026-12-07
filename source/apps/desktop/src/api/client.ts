@@ -7,7 +7,7 @@
 
 import { invoke, setOnline, setWorldOnline } from "./changes";
 import { type WorldCalendar } from "../shared/Calendar";
-import { type BackupFound, type BackupPlan, type BackupView, type Bases, type BlockLook, type BrowserView, type Caret, type DiceLog, type DocumentText, type Favorite, type FolderNode, type GalleryImage, type Here, type ImageDefaults, type IndexPart, type JoinOutcome, type JoinRequest, type LineError, type NavEntry, type NetWorld, type NetworkView, type NewLayer, type PartChange, type Place, type ReadResult, type Seen, type ServerBackupPlan, type ServerBackups, type ServerOrder, type ServerState, type SharedRoll, type SincePart, type StorageChoice, type StorageView, type SyncOutcome, type Template, type TextsPart, type TrashedView, type Version, type VersionDocument, type VersionMarks, type WaitingVersion, type WorldDestination, type Node } from "./model";
+import { type BackupFound, type BackupPlan, type BackupView, type Bases, type BlockLook, type AssistantKnock, type AssistantView, type BrowserView, type DeveloperView, type Caret, type DiceLog, type DocumentText, type Favorite, type FolderNode, type GalleryImage, type Here, type ImageDefaults, type IndexPart, type JoinOutcome, type JoinRequest, type LineError, type NavEntry, type NetWorld, type NetworkView, type NewLayer, type PartChange, type Place, type ReadResult, type Seen, type ServerBackupPlan, type ServerBackups, type ServerOrder, type ServerState, type SharedRoll, type SincePart, type StorageChoice, type StorageView, type SyncOutcome, type Template, type TextsPart, type TrashedView, type Version, type VersionDocument, type VersionMarks, type WaitingVersion, type WorldDestination, type Node } from "./model";
 import { type Raw, fromDocument, fromTemplate, toArticle, toCode, toDocument, toIdentity, toSummary, toTemplate, toWorld } from "./convert";
 
 export * from "./model";
@@ -141,6 +141,14 @@ export const api = {
   networkSettings: () => invoke<NetworkView>("network_settings"),
   browserSettings: () => invoke<BrowserView>("browser_settings"),
   browserEnable: (enabled: boolean) => invoke<BrowserView>("browser_enable", { enabled }),
+  developerSettings: () => invoke<DeveloperView>("developer_settings"),
+  developerInspector: (allowed: boolean) => invoke<DeveloperView>("developer_inspector", { allowed }),
+  assistantSettings: () => invoke<AssistantView>("assistant_settings"),
+  assistantEnable: (enabled: boolean) => invoke<AssistantView>("assistant_enable", { enabled }),
+  /** The answer to a knock: `null` turns it away. */
+  assistantAnswer: (id: number, grant: "read" | "write" | null) => invoke<void>("assistant_answer", { id, grant }),
+  assistantDisconnect: (id: number) => invoke<AssistantView>("assistant_disconnect", { id }),
+  assistantWaiting: () => invoke<AssistantKnock[]>("assistant_waiting"),
   /** AW Server, the dedicated server on this computer, in a process of its own. */
   serverLaunch: () => invoke<void>("server_launch"),
   networkEnable: (enabled: boolean) => invoke<NetworkView>("network_enable", { enabled }),

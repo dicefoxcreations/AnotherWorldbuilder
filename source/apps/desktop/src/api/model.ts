@@ -85,6 +85,40 @@ export type BrowserView = {
   problem: string | null;
 };
 
+/** A program knocking at the assistants' door — what it says it is. */
+export type AssistantKnock = { id: number; client: string; pid: number };
+
+/** A program let in, for this session. */
+export type AssistantSession = AssistantKnock & {
+  grant: "read" | "write";
+  /** Since when, in milliseconds. */
+  since: number;
+  calls: number;
+  writes: number;
+};
+
+/** The assistants' door, as the options show it. */
+export type AssistantView = {
+  enabled: boolean;
+  open: boolean;
+  problem: string | null;
+  sessions: AssistantSession[];
+  /** The program to start, for an AI tool's configuration. */
+  command: string;
+};
+
+/** The web view's inspector — for test and performance tools. */
+export type DeveloperView = {
+  /** Allowed from the next start. */
+  allowed: boolean;
+  /** A debug build: always allowed. */
+  always: boolean;
+  /** Open now, on which address. */
+  open: string | null;
+  /** Asked for at this start, and kept shut. */
+  refused: boolean;
+};
+
 /** What this device does on the network. */
 export type NetworkView = {
   enabled: boolean;
