@@ -1,23 +1,22 @@
 import { useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { api, type AssistantSession, type AssistantView, type DeveloperView } from "../../api/client";
+import { BrowserSection } from "./BrowserArea";
 
 /** A program's command line, quoted where it holds a space. */
 const quoted = (path: string) => (/\s/.test(path) ? `"${path}"` : path);
 
 /**
- * Programs on this device that reach into the app.
- *
- * AI tools and other programs come in through the assistants' door — each
- * one asked about in the window, for this session. The inspector of the web
- * view, for test and performance tools, asks nobody once it is open: it
- * stays shut until it is allowed here, and opens only at the next start.
+ * Programs on this device that reach into the app: AI tools through the
+ * assistants' door, each asked about in the window; the browser extension;
+ * the inspector for test tools, shut unless allowed here.
  */
 export function AccessArea({ onError }: { onError: (e: unknown) => void }) {
   return (
-    <div className="type-page">
+    <div className="type-page access-page">
       <h2>External access</h2>
       <AssistantSection onError={onError} />
+      <BrowserSection onError={onError} />
       <InspectorSection onError={onError} />
     </div>
   );
@@ -49,52 +48,43 @@ function AssistantSection({ onError }: { onError: (e: unknown) => void }) {
   const claude = `claude mcp add anotherworldbuilder -- ${quoted(view.command)} --mcp`;
   const json = JSON.stringify({ mcpServers: { anotherworldbuilder: { command: view.command, args: ["--mcp"] } } }, null, 2);
   return (
-    <>
-      <h3>AI and programs</h3>
+    <section>
+      <h3>AI tools</h3>
       <label className="switch-row">
         <input type="checkbox" checked={view.enabled} disabled={busy} onChange={(e) => enable(e.target.checked)} />
         <span>
-          <strong>Let programs ask for access</strong>
-          <small className="small">{!view.enabled ? "off" : view.open ? "on · this device only · each one asks first" : (view.problem ?? "on — but it could not start")}</small>
+          <strong>Allow AI tools to ask</strong>
+          <small className="small">
+            {!view.enabled ? "off" : view.open ? "on · each one asks first, for one session" : (view.problem ?? "on — but it could not start")}
+          </small>
         </span>
       </label>
-      <p className="small muted">
-        An AI tool on this device (Claude Code, Claude Desktop, any MCP client) can then read your worlds and — if you allow it — write in them, as
-        you. Each time one connects, the app asks you: reading only, also writing, or not at all. It stays allowed until you disconnect it or close the
-        app. What it writes is kept as a version you can review and undo.
-      </p>
       {view.enabled && (
         <>
-          <p className="small">Connect Claude Code:</p>
-          <div className="line">
-            <code className="folder-path">{claude}</code>
+          <div className="line readable-copy">
+            <span className="small muted">Claude Code</span>
+            <code title={claude}>{claude}</code>
             <button onClick={() => void navigator.clipboard.writeText(claude)}>Copy</button>
           </div>
-          <p className="small">Other MCP clients:</p>
-          <div className="line">
-            <pre className="folder-path small">{json}</pre>
+          <div className="line readable-copy">
+            <span className="small muted">Other MCP clients</span>
+            <code title={json}>{`"command": "${view.command}", "args": ["--mcp"]`}</code>
             <button onClick={() => void navigator.clipboard.writeText(json)}>Copy</button>
           </div>
         </>
       )}
-      {view.sessions.length > 0 && (
-        <>
-          <h3>Connected now</h3>
-          {view.sessions.map((s) => (
-            <div key={s.id} className="line">
-              <span>
-                <strong>{s.client}</strong>{" "}
-                <small className="small muted">
-                  {s.grant === "write" ? "reads and writes" : "reads only"} · since {new Date(s.since).toLocaleTimeString()} · {s.calls} calls
-                  {s.writes > 0 ? ` · ${s.writes} saved` : ""}
-                </small>
-              </span>
-              <button onClick={() => api.assistantDisconnect(s.id).then(setView).catch(onError)}>Disconnect</button>
-            </div>
-          ))}
-        </>
-      )}
-    </>
+      {view.sessions.map((s) => (
+        <div key={s.id} className="line readable-copy">
+          <span className="grow">
+            <strong>{s.client}</strong>{" "}
+            <small className="small muted">
+              {s.grant === "write" ? "reads and writes" : "reads"} · {s.calls} calls{s.writes > 0 ? ` · ${s.writes} saved` : ""}
+            </small>
+          </span>
+          <button onClick={() => api.assistantDisconnect(s.id).then(setView).catch(onError)}>Disconnect</button>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -120,34 +110,26 @@ function InspectorSection({ onError }: { onError: (e: unknown) => void }) {
 
   if (!view) return null;
   const state = view.open
-    ? `open now on ${view.open}`
+    ? `open on ${view.open} — close the app to shut it`
     : view.refused
       ? "asked for at this start — kept shut"
       : view.always
-        ? "always allowed in this development build"
+        ? "always on in a development build"
         : view.allowed
-          ? "allowed from the next start"
+          ? "on from the next start · runs anything, without asking"
           : "off";
   return (
-    <>
-      <h3>Test and performance tools</h3>
+    <section>
+      <h3>Test tools</h3>
       <label className="switch-row">
         <input type="checkbox" checked={view.allowed || view.always} disabled={busy || view.always} onChange={(e) => allow(e.target.checked)} />
         <span>
           <strong>Allow the inspector</strong>
-          <small className="small">{state}</small>
+          <small className="small" role={view.open ? "alert" : undefined}>
+            {state}
+          </small>
         </span>
       </label>
-      <p className="small muted">
-        Started with <code>WEBKIT_INSPECTOR_HTTP_SERVER</code> (or WebView2's remote debugging), the app opens a port through which a program runs
-        anything inside it, as you — without asking. Only for measuring and testing; switch it off again afterwards. A change counts from the next
-        start.
-      </p>
-      {view.open && (
-        <p className="small" role="alert">
-          <strong>The inspector is open.</strong> Close the app to shut it.
-        </p>
-      )}
-    </>
+    </section>
   );
 }

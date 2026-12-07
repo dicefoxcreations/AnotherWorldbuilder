@@ -4,9 +4,10 @@ import { api, type BrowserView } from "../../api/client";
 
 /**
  * Browser extensions on this device that send pages into a world this device
- * leads: off until switched on, then found by the extension itself.
+ * leads: off until switched on, then found by the extension itself. A part of
+ * *External access*.
  */
-export function BrowserArea({ onError }: { onError: (e: unknown) => void }) {
+export function BrowserSection({ onError }: { onError: (e: unknown) => void }) {
   const [view, setView] = useState<BrowserView | null>(null);
   const [taken, setTaken] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -35,25 +36,18 @@ export function BrowserArea({ onError }: { onError: (e: unknown) => void }) {
 
   if (!view) return null;
   return (
-    <div className="type-page">
-      <h2>Browser</h2>
+    <section>
+      <h3>Browser extension</h3>
       <label className="switch-row">
         <input type="checkbox" checked={view.enabled} disabled={busy} onChange={(e) => enable(e.target.checked)} />
         <span>
-          <strong>Browser extension</strong>
+          <strong>Allow the browser extension</strong>
           <small className="small">{!view.enabled ? "off" : view.open ? "on · this device only" : (view.problem ?? "on — but it could not start")}</small>
         </span>
       </label>
       {view.enabled && taken.length > 0 && (
-        <>
-          <h3>Received</h3>
-          {taken.map((t, i) => (
-            <p key={i} className="small">
-              {t}
-            </p>
-          ))}
-        </>
+        <p className="small muted readable-copy">Received: {taken.join(" · ")}</p>
       )}
-    </div>
+    </section>
   );
 }
