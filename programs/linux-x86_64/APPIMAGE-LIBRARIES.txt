@@ -147,7 +147,7 @@ Alliance for Open Media Patent License 1.0
       License was issued.
 
 ------------------------------------------------------------------------
-at-spi2-core 2.62.1-1.1 — LGPL-2.1-or-later
+at-spi2-core 2.62.2-1.1 — LGPL-2.1-or-later
 https://gitlab.gnome.org/GNOME/at-spi2-core
 Files: libatk-1.0.so.0, libatk-bridge-2.0.so.0, libatspi.so.0
 
@@ -735,7 +735,7 @@ Alternatively, the contents of this file may be used under the terms of the ____
 NOTE: The text of this Exhibit A may differ slightly from the text of the notices in the Source Code files of the Original Code. You should use the text of this Exhibit A rather than the text found in the Original Code Source Code for Your Modifications.
 
 ------------------------------------------------------------------------
-dav1d 1.5.4-1.1 — BSD-2-Clause
+dav1d 1.5.5-1.1 — BSD-2-Clause
 https://code.videolan.org/videolan/dav1d
 Files: libdav1d.so.7
 
@@ -1185,12 +1185,12 @@ https://gitlab.gnome.org/GNOME/glib-networking
 Files: libgiognutls.so
 
 ------------------------------------------------------------------------
-glib2 2.90.1-1.1 — LGPL-2.1-or-later
+glib2 2.90.2-1.1 — LGPL-2.1-or-later
 https://gitlab.gnome.org/GNOME/glib
-Files: libgio-2.0.so, libgio-2.0.so.0, libgio-2.0.so.0.9000.1, libglib-2.0.so.0, libgmodule-2.0.so.0, libgobject-2.0.so, libgobject-2.0.so.0, libgobject-2.0.so.0.9000.1
+Files: libgio-2.0.so, libgio-2.0.so.0, libgio-2.0.so.0.9000.2, libglib-2.0.so.0, libgmodule-2.0.so.0, libgobject-2.0.so, libgobject-2.0.so.0, libgobject-2.0.so.0.9000.2
 
 ------------------------------------------------------------------------
-glycin 2.2.6-1.1 — MPL-2.0 OR LGPL-2.1-or-later
+glycin 2.2.6-2.1 — MPL-2.0 OR LGPL-2.1-or-later
 https://gnome.pages.gitlab.gnome.org/glycin/
 Files: libglycin-2.so.0
 
@@ -1570,7 +1570,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ------------------------------------------------------------------------
-gnutls 3.8.13-3.1 — GPL-3.0-or-later AND LGPL-2.1-or-later
+gnutls 3.8.14-1.1 — GPL-3.0-or-later AND LGPL-2.1-or-later
 https://www.gnutls.org/
 Files: libgnutls.so.30
 
@@ -1841,12 +1841,12 @@ Files: libgraphite2.so.3
 */
 
 ------------------------------------------------------------------------
-gst-libav 1.28.9-2 — LGPL-2.1-or-later
+gst-libav 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstlibav.so
 
 ------------------------------------------------------------------------
-gst-plugin-pipewire 1:1.6.11-1 — MIT
+gst-plugin-pipewire 1:1.6.12-1 — MIT
 https://pipewire.org
 Files: libgstpipewire.so
 
@@ -1878,42 +1878,42 @@ The above is the version of the MIT "Expat" License used by X.org:
     http://cgit.freedesktop.org/xorg/xserver/tree/COPYING
 
 ------------------------------------------------------------------------
-gst-plugin-va 1.28.9-2 — LGPL-2.1-or-later
+gst-plugin-va 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstva.so
 
 ------------------------------------------------------------------------
-gst-plugins-bad 1.28.9-2 — LGPL-2.1-or-later
+gst-plugins-bad 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstaes.so, libgstanalyticsoverlay.so, libgstaom.so, libgstassrender.so, libgstavtp.so, libgstbs2b.so, libgstbz2.so, libgstchromaprint.so, libgstclosedcaption.so, libgstcodec2json.so, libgstcolormanagement.so, libgstcurl.so, libgstdash.so, libgstdc1394.so, libgstde265.so, libgstdtls.so, libgstdtsdec.so, libgstfaac.so, libgstfaad.so, libgstfdkaac.so, libgstfluidsynthmidi.so, libgstgme.so, libgstgsm.so, libgsthls.so, libgstladspa.so, libgstlc3.so, libgstldac.so, libgstlv2.so, libgstmicrodns.so, libgstmodplug.so, libgstmpeg2enc.so, libgstmplex.so, libgstmusepack.so, libgstneonhttpsrc.so, libgstopenal.so, libgstopenaptx.so, libgstopenexr.so, libgstopenh264.so, libgstopenjpeg.so, libgstopenmpt.so, libgstopusparse.so, libgstqroverlay.so, libgstresindvd.so, libgstrsvg.so, libgstrtmp.so, libgstsbc.so, libgstsctp.so, libgstsmoothstreaming.so, libgstsndfile.so, libgstsoundtouch.so, libgstspandsp.so, libgstsrt.so, libgstsrtp.so, libgstsvtav1.so, libgstteletext.so, libgsttimecode.so, libgstttmlsubs.so, libgstwebp.so, libgstwebrtc.so, libgstwebrtcdsp.so, libgstwildmidi.so, libgstx265.so, libgstzbar.so, libgstzxing.so
 
 ------------------------------------------------------------------------
-gst-plugins-bad-libs 1.28.9-2 — LGPL-2.1-or-later
+gst-plugins-bad-libs 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstaccurip.so, libgstadpcmdec.so, libgstadpcmenc.so, libgstaiff.so, libgstasfmux.so, libgstaudiobuffersplit.so, libgstaudiofxbad.so, libgstaudiolatency.so, libgstaudiomixmatrix.so, libgstaudiovisualizers.so, libgstautoconvert.so, libgstbayer.so, libgstbluez.so, libgstcamerabin.so, libgstcodecalpha.so, libgstcodectimestamper.so, libgstcoloreffects.so, libgstdebugutilsbad.so, libgstdecklink.so, libgstdvb.so, libgstdvbsubenc.so, libgstdvbsuboverlay.so, libgstdvdspu.so, libgstfaceoverlay.so, libgstfbdevsink.so, libgstfestival.so, libgstfieldanalysis.so, libgstfreeverb.so, libgstfrei0r.so, libgstgaudieffects.so, libgstgdp.so, libgstgeometrictransform.so, libgstid3tag.so, libgstinsertbin.so, libgstinter.so, libgstinterlace.so, libgstipcpipeline.so, libgstivfparse.so, libgstivtc.so, libgstjp2kdecimator.so, libgstjpegformat.so, libgstkms.so, libgstlegacyrawparse.so, libgstmidi.so, libgstmpegpsdemux.so, libgstmpegpsmux.so, libgstmpegtsdemux.so, libgstmpegtsmux.so, libgstmse.so, libgstmxf.so, libgstnetsim.so, libgstnvcodec.so, libgstpcapparse.so, libgstpnm.so, libgstproxy.so, libgstremovesilence.so, libgstrfbsrc.so, libgstrist.so, libgstrtmp2.so, libgstrtpmanagerbad.so, libgstrtponvif.so, libgstsdpelem.so, libgstsegmentclip.so, libgstshm.so, libgstsiren.so, libgstsmooth.so, libgstspeed.so, libgstsubenc.so, libgstswitchbin.so, libgsttensordecoders.so, libgsttranscode.so, libgstunixfd.so, libgstuvcgadget.so, libgstuvch264.so, libgstv4l2codecs.so, libgstvideofiltersbad.so, libgstvideoframe_audiolevel.so, libgstvideoparsersbad.so, libgstvideosignal.so, libgstvmaf.so, libgstvmnc.so, libgstvulkan.so, libgstwaylandsink.so
 
 ------------------------------------------------------------------------
-gst-plugins-base 1.28.9-2 — LGPL-2.1-or-later
+gst-plugins-base 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstalsa.so, libgstcdparanoia.so, libgstogg.so, libgstopus.so, libgstpango.so, libgsttheora.so, libgstvorbis.so
 
 ------------------------------------------------------------------------
-gst-plugins-base-libs 1.28.9-2 — LGPL-2.1-or-later
+gst-plugins-base-libs 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstadder.so, libgstallocators-1.0.so.0, libgstapp-1.0.so.0, libgstapp.so, libgstaudio-1.0.so.0, libgstaudioconvert.so, libgstaudiomixer.so, libgstaudiorate.so, libgstaudioresample.so, libgstaudiotestsrc.so, libgstbasedebug.so, libgstcompositor.so, libgstdsd.so, libgstencoding.so, libgstfft-1.0.so.0, libgstgio.so, libgstgl-1.0.so.0, libgstopengl.so, libgstoverlaycomposition.so, libgstpbtypes.so, libgstpbutils-1.0.so.0, libgstplayback.so, libgstrawparse.so, libgstriff-1.0.so.0, libgstsubparse.so, libgsttag-1.0.so.0, libgsttcp.so, libgsttypefindfunctions.so, libgstvideo-1.0.so.0, libgstvideoconvertscale.so, libgstvideorate.so, libgstvideotestsrc.so, libgstvolume.so, libgstximagesink.so, libgstxvimagesink.so
 
 ------------------------------------------------------------------------
-gst-plugins-good 1.28.9-2 — LGPL-2.1-or-later
+gst-plugins-good 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgst1394.so, libgstaasink.so, libgstadaptivedemux2.so, libgstalaw.so, libgstalpha.so, libgstalphacolor.so, libgstamrnb.so, libgstamrwbdec.so, libgstapetag.so, libgstaudiofx.so, libgstaudioparsers.so, libgstauparse.so, libgstautodetect.so, libgstavi.so, libgstcacasink.so, libgstcairo.so, libgstcutter.so, libgstdebug.so, libgstdeinterlace.so, libgstdtmf.so, libgstdv.so, libgsteffectv.so, libgstequalizer.so, libgstflac.so, libgstflv.so, libgstflxdec.so, libgstgdkpixbuf.so, libgstgoom.so, libgstgoom2k1.so, libgsticydemux.so, libgstid3demux.so, libgstimagefreeze.so, libgstinterleave.so, libgstisomp4.so, libgstjack.so, libgstjpeg.so, libgstlame.so, libgstlevel.so, libgstmatroska.so, libgstmonoscope.so, libgstmpg123.so, libgstmulaw.so, libgstmultifile.so, libgstmultipart.so, libgstnavigationtest.so, libgstoss4.so, libgstossaudio.so, libgstpng.so, libgstpulseaudio.so, libgstreplaygain.so, libgstrtp.so, libgstrtpmanager.so, libgstrtsp.so, libgstshapewipe.so, libgstshout2.so, libgstsmpte.so, libgstsoup.so, libgstspectrum.so, libgstspeex.so, libgsttaglib.so, libgsttwolame.so, libgstudp.so, libgstvideo4linux2.so, libgstvideobox.so, libgstvideocrop.so, libgstvideofilter.so, libgstvideomixer.so, libgstvpx.so, libgstwavenc.so, libgstwavpack.so, libgstwavparse.so, libgstximagesrc.so, libgstxingmux.so, libgsty4m.so
 
 ------------------------------------------------------------------------
-gst-plugins-ugly 1.28.9-2 — LGPL-2.1-or-later
+gst-plugins-ugly 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgsta52dec.so, libgstasf.so, libgstcdio.so, libgstdvdlpcmdec.so, libgstdvdread.so, libgstdvdsub.so, libgstmpeg2dec.so, libgstrealmedia.so, libgstx264.so
 
 ------------------------------------------------------------------------
-gstreamer 1.28.9-2 — LGPL-2.1-or-later
+gstreamer 1.28.9-3.1 — LGPL-2.1-or-later
 https://gstreamer.freedesktop.org/
 Files: libgstbase-1.0.so.0, libgstcoreelements.so, libgstcoretracers.so, libgstreamer-1.0.so.0
 
@@ -1923,7 +1923,7 @@ https://www.gtk.org/
 Files: im-am-et.so, im-broadway.so, im-cedilla.so, im-cyrillic-translit.so, im-inuktitut.so, im-ipa.so, im-multipress.so, im-thai.so, im-ti-er.so, im-ti-et.so, im-viqr.so, im-wayland.so, im-xim.so, libgdk-3.so.0, libgtk-3.so.0, libprintbackend-cups.so, libprintbackend-file.so, libprintbackend-lpr.so
 
 ------------------------------------------------------------------------
-harfbuzz-icu 15.1.0-1.1 — MIT
+harfbuzz-icu 15.2.0-1.1 — MIT
 https://harfbuzz.github.io/
 Files: libharfbuzz-icu.so.0
 
@@ -3876,7 +3876,7 @@ https://gnome.pages.gitlab.gnome.org/json-glib/
 Files: libjson-glib-1.0.so.0
 
 ------------------------------------------------------------------------
-kde-gtk-config 6.8.3-1.1 — LGPL-2.0-or-later
+kde-gtk-config 6.8.4-1.1 — LGPL-2.0-or-later
 https://kde.org/plasma-desktop/
 Files: libcolorreload-gtk-module.so, libwindow-decorations-gtk-module.so
 
@@ -6481,7 +6481,7 @@ https://0pointer.net/lennart/projects/libasyncns/
 Files: libasyncns.so.0
 
 ------------------------------------------------------------------------
-libatomic 16.2.1+r23+gd564253eb6c8-3 — GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+libatomic 16.2.1+r501+g4c5507b1d4e9-1 — GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
 https://gcc.gnu.org
 Files: libatomic.so.1
 
@@ -7424,7 +7424,7 @@ https://www.freedesktop.org/software/colord/
 Files: libcolord.so.2
 
 ------------------------------------------------------------------------
-libcups 2:2.4.20-1 — Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
+libcups 2:2.4.20-2 — Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
 https://openprinting.github.io/cups/
 Files: libcups.so.2
 
@@ -7788,7 +7788,7 @@ under the terms of the GNU General Public License version 2 as published by
 the Free Software Foundation.
 
 ------------------------------------------------------------------------
-libffi 3.8.0-1.1 — MIT
+libffi 3.8.3-1.1 — MIT
 https://sourceware.org/libffi/
 Files: libffi.so.8
 
@@ -9096,9 +9096,9 @@ TO DO
 Please send bug reports, offers of help, etc. to jpeg-info@jpegclub.org.
 
 ------------------------------------------------------------------------
-libjxl 0.12.0-1.1 — BSD-3-Clause
+libjxl 0.13.0-1.1 — BSD-3-Clause
 https://jpeg.org/jpegxl/
-Files: libjxl.so.0.12, libjxl_cms.so.0.12
+Files: libjxl.so.0.13, libjxl_cms.so.0.13
 
 Copyright (c) the JPEG XL Project Authors.
 All rights reserved.
@@ -9263,7 +9263,7 @@ THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 DAMAGE.
 
 ------------------------------------------------------------------------
-libpipewire 1:1.6.11-1 — MIT
+libpipewire 1:1.6.12-1 — MIT
 https://pipewire.org
 Files: libpipewire-0.3.so.0
 
@@ -9470,7 +9470,7 @@ https://gitlab.gnome.org/GNOME/librsvg
 Files: librsvg-2.so, librsvg-2.so.2, librsvg-2.so.2.63.4
 
 ------------------------------------------------------------------------
-libseccomp 2.6.0-1.1 — LGPL-2.1-only
+libseccomp 2.6.2-1.1 — LGPL-2.1-only
 https://github.com/seccomp/libseccomp
 Files: libseccomp.so.2
 
@@ -10180,7 +10180,7 @@ https://www.gnu.org/software/libtool
 Files: libltdl.so.7
 
 ------------------------------------------------------------------------
-libunistring 1.4.2-1.1 — GPL-2.0-or-later  LGPL-3.0-or-later
+libunistring 1.5-1.1 — GPL-2.0-or-later  LGPL-3.0-or-later
 https://www.gnu.org/software/libunistring/
 Files: libunistring.so.5
 
@@ -11329,7 +11329,7 @@ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ------------------------------------------------------------------------
-libxslt 1.1.45-2.1 — MIT
+libxslt 1.1.45-3.1 — MIT
 https://gitlab.gnome.org/GNOME/libxslt/-/wikis/home
 Files: libxslt.so.1
 
@@ -11433,7 +11433,7 @@ https://www.lysator.liu.se/~nisse/nettle
 Files: libhogweed.so.7, libnettle.so.9
 
 ------------------------------------------------------------------------
-openssl 4.1.0-1 — Apache-2.0
+openssl 4.1.1-1.1 — Apache-2.0
 https://www.openssl.org
 Files: libcrypto.so.4
 
@@ -11731,9 +11731,9 @@ subject to the following license:
    SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------
-pango 1:1.58.2-1.1 — LGPL-2.0-or-later
+pango 1:1.59.0-1.1 — LGPL-2.0-or-later
 https://www.pango.org/
-Files: libpango-1.0.so, libpango-1.0.so.0, libpango-1.0.so.0.5800.2, libpangocairo-1.0.so, libpangocairo-1.0.so.0, libpangocairo-1.0.so.0.5800.2, libpangoft2-1.0.so, libpangoft2-1.0.so.0, libpangoft2-1.0.so.0.5800.2
+Files: libpango-1.0.so, libpango-1.0.so.0, libpango-1.0.so.0.5900.0, libpangocairo-1.0.so, libpangocairo-1.0.so.0, libpangocairo-1.0.so.0.5900.0, libpangoft2-1.0.so, libpangoft2-1.0.so.0, libpangoft2-1.0.so.0.5900.0
 
 ------------------------------------------------------------------------
 pcre2 10.49-1.1 — BSD-2-Clause  BSD-3-Clause WITH PCRE2-exception
@@ -11986,7 +11986,7 @@ Alliance for Open Media Patent License 1.0
       License was issued.
 
 ------------------------------------------------------------------------
-sqlite 3.54.0-1 — LicenseRef-Sqlite
+sqlite 3.54.1-2 — LicenseRef-Sqlite
 https://www.sqlite.org/
 Files: libsqlite3.so.0
 
@@ -12025,7 +12025,7 @@ A template copyright release is available in PDF or HTML. You can use this relea
 see http://www.sqlite.org/copyright.html
 
 ------------------------------------------------------------------------
-svt-av1 4.2.0-1 — BSD  custom: Alliance for Open Media Patent License 1.0
+svt-av1 4.3.0-1 — BSD  custom: Alliance for Open Media Patent License 1.0
 https://gitlab.com/AOMediaCodec/SVT-AV1
 Files: libSvtAv1Enc.so.4
 
@@ -12309,7 +12309,7 @@ https://tinysparql.org/
 Files: libtinysparql-3.0.so.0
 
 ------------------------------------------------------------------------
-tpm2-tss 4.2.1-2.1 — BSD-2-Clause
+tpm2-tss 4.2.2s-2.1 — BSD-2-Clause
 https://github.com/tpm2-software/tpm2-tss
 Files: libtss2-esys.so.0, libtss2-mu.so.0, libtss2-rc.so.0, libtss2-sys.so.1, libtss2-tctildr.so.0
 
@@ -12495,7 +12495,7 @@ The above is the version of the MIT "Expat" License used by X.org:
     http://cgit.freedesktop.org/xorg/xserver/tree/COPYING
 
 ------------------------------------------------------------------------
-webkit2gtk-4.1 2.54.2-1 — AFL-2.0 OR GPL-2.0-or-later  Apache-2.0  Apache-2.0 WITH LLVM-exception  BSD-2-Clause  BSD-2-Clause-Views  BSD-3-Clause  BSD-Source-Code  BSL-1.0  bzip2-1.0.6  GPL-2.0-only  GPL-3.0-only WITH Autoconf-exception-3.0  GPL-3.0-or-later WITH Bison-exception-2.2  ICU  ISC  LGPL-2.1-only  LGPL-2.1-or-later  MIT  MPL-1.1  MPL-2.0  NCSA  NCSA OR MIT  OFL-1.1  SunPro  Unicode-TOU
+webkit2gtk-4.1 2.54.4-1 — AFL-2.0 OR GPL-2.0-or-later  Apache-2.0  Apache-2.0 WITH LLVM-exception  BSD-2-Clause  BSD-2-Clause-Views  BSD-3-Clause  BSD-Source-Code  BSL-1.0  bzip2-1.0.6  GPL-2.0-only  GPL-3.0-only WITH Autoconf-exception-3.0  GPL-3.0-or-later WITH Bison-exception-2.2  ICU  ISC  LGPL-2.1-only  LGPL-2.1-or-later  MIT  MPL-1.1  MPL-2.0  NCSA  NCSA OR MIT  OFL-1.1  SunPro  Unicode-TOU
 https://webkitgtk.org
 Files: libjavascriptcoregtk-4.1.so.0, libwebkit2gtk-4.1.so.0, libwebkit2gtkinjectedbundle.so
 
@@ -19599,7 +19599,7 @@ You should also get your employer (if you work as a programmer) or school, if an
 The GNU General Public License does not permit incorporating your program into proprietary programs. If your program is a subroutine library, you may consider it more useful to permit linking proprietary applications with the library. If this is what you want to do, use the GNU Lesser General Public License instead of this License. But first, please read <https://www.gnu.org/philosophy/why-not-lgpl.html>.
 
 ------------------------------------------------------------------------
-xz 5.8.3-1 — GPL  LGPL  custom
+xz 5.8.5-2 — GPL  LGPL  custom
 https://tukaani.org/xz/
 Files: liblzma.so.5
 
@@ -19673,7 +19673,7 @@ XZ Utils Licensing
     The contact information is in the README file.
 
 ------------------------------------------------------------------------
-zstd 1.5.7-4 — BSD-3-Clause  GPL-2.0-only
+zstd 1.6.0-1 — BSD-3-Clause  GPL-2.0-only
 https://facebook.github.io/zstd/
 Files: libzstd.so.1
 

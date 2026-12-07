@@ -1,5 +1,5 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "minAndroid": "8.0",
   "targetSdk": 36,
   "targets": [
@@ -7,8 +7,8 @@
     "armv7-linux-androideabi",
     "x86_64-linux-android"
   ],
-  "commit": "675aa41c120f8636daacd0544318d8e01ff45ca7",
-  "apk": "AnotherWorldbuilder_0.3.3_android.apk",
-  "bytes": 59416670,
-  "sha256": "30720568155844fdfebfff3e8097c3c1c2f5bbb28d1a4d585a0fe5fa630e315e"
+  "commit": "87c189eba7da2a737e7de6d0a0bfc85f3e380306",
+  "apk": "AnotherWorldbuilder_0.3.4_android.apk",
+  "bytes": 59691102,
+  "sha256": "59d000b92201c285d7fc1258e0406d19f5a58a207c5e2fa2a16964de0472d689"
 }
