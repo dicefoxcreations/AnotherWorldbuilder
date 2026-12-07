@@ -1,1 +1,1 @@
-ffcf3f448e58f65f0b71e314358f946e7486c736bc34c931c738e191bdfbedd7  AnotherWorldbuilder_0.3.5_x64-setup.exe
+1fe698495c8d9ce95feed013017997fe87a36c4323ce2a8c11da429744d0541d  AnotherWorldbuilder_0.3.6_x64-setup.exe
