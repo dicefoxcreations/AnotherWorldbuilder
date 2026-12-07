@@ -1,15 +1,15 @@
 {
-  "version": "0.3.5",
-  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**New**\n- AI tools connected through *Options → External access* can put images into a world: upload an image file into the gallery and set it as a document's image — with reading and writing allowed in the app.\n\n**Fixed**\n- A connection of an AI tool no longer ends after a few large messages, such as several images in one session.",
-  "pub_date": "2026-12-07T10:10:04.744Z",
+  "version": "0.3.6",
+  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**Changed**\n- *Options → External access* holds the AI tools, the browser extension and the test tools in one place, each with a switch and a line of state. The separate *Browser* area is gone.",
+  "pub_date": "2026-12-07T11:21:00.085Z",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVlZZWkvS0ZSUnliL1BjVm4zUVV3QU5TZ1ZrWEY5SXg4QTFCeldiMHpYQVVhT0FwVzNFMjE1ZkFQM2pEeXhaUXNSYXVDUVZadUc3LzU5bW9vUlM2TWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM2ODE5CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNV9hbWQ2NC5BcHBJbWFnZQprQklRQjlXZjFpZWdlakthdGt0ZXdyY3p4eGZ5UmNQZkg3UzRoakFRL1pDNUVwQU5lV0RIc0lzcTlmeGhmMnU3UmNxRXAvZzVrRnBOUitEUFRXeU5BUT09Cg==",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.5/AnotherWorldbuilder_0.3.5_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUWVjNG1CbzhDcUowSHd1cnFXK3dyVW9JaHZGdjh5L00rOTRGSER6WnBINTB2YXRmREdPZHN0NDI2VC9pWVRjWVptTTA3Q0pMSGlOcWZzaDMzK0twdFFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQwODM3CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNl9hbWQ2NC5BcHBJbWFnZQoxRjdGczZSOFkwVGZZQWVZZ1JHMit1RURvei9jVW9XZndsaVNMMHNQWkpsNW9QcCs5ZjFlR0xrZ2s2TURPS1h0Lzk1SWpMZXpVV1JIN0FYMjRhR29Edz09Cg==",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.6/AnotherWorldbuilder_0.3.6_amd64.AppImage"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVRqdThSVEpMYmNIemRNSGJiV21PSVYrQ3FYd1A4SHFSUlZCWldDeG1NbUdqb3M0b0VDNkFmakZRU3l2RVpaaWZSMWR4SDJ0bzhWd2k2eDU5OXduSGc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM4MTkyCWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNV94NjQtc2V0dXAuZXhlCk5Sd0xzQjRUSGs1a09mUDVPRlhraFFkVnpVSXdKNlpPMUhaMUJmaldEak42c3ZWTXJwcTZLcnBHT2g5V0toVDZHaGc2clNXKzBDWjYyVDU4VmJTaUJBPT0K",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.5/AnotherWorldbuilder_0.3.5_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVhjanpGVXNmRmVOMFpCVkpBbEtvdzBoUnpBc2hPS0d4Mmh6Ty80RWkrdFY2aEZ4R3Zxd05JRUdUbk5wOWhMbzFhVWpFc1pTNHBSbVNJbXQ0djRNTlFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQyNDQ4CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNl94NjQtc2V0dXAuZXhlCnFJTHBTVmJ0YjVLOGdScVg1RjU0cFNQZVY0ZlV5Z0QxNEUyRng4ZXlKd3VtRExEWDVSL0owSnlZMUZkcG5XbDQxdWpwSHZyUWpUMmNGaXgyTzRDOEN3PT0K",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.6/AnotherWorldbuilder_0.3.6_x64-setup.exe"
     }
   }
 }
