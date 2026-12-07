@@ -1,15 +1,15 @@
 {
-  "version": "0.3.4",
-  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**New**\n- AI tools work in your worlds only when you let them: switch on *Options → External access → AI and programs*, then connect an MCP client such as Claude Code with `AnotherWorldbuilder --mcp`. Each time one connects, the app asks — reading only, also writing, or not at all — for this session; a bar shows it while it lasts and disconnects it with a click. What it writes is kept as a version you can undo.\n- The web view's inspector, for test and performance tools, opens only where *Options → External access* allows it, from the next start.\n\n**Fixed**\n- In the infobox, the search field of an add menu no longer collapses while editing, and a long name wraps instead of running out of the box.",
-  "pub_date": "2026-12-07T09:22:12.593Z",
+  "version": "0.3.5",
+  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**New**\n- AI tools connected through *Options → External access* can put images into a world: upload an image file into the gallery and set it as a document's image — with reading and writing allowed in the app.\n\n**Fixed**\n- A connection of an AI tool no longer ends after a few large messages, such as several images in one session.",
+  "pub_date": "2026-12-07T10:10:04.744Z",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVhIWDg1T2p1Mzkwd1VTSDcwa0NxaDgwNkxBbDM0QmNBWmgyOW1USTRzYW1ZYWdzYVFoKzd1NDFlUWRYSHFaNngrTGczN05XQXhIeEZkZE1uK2tBRVFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjMxNzg5CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNF9hbWQ2NC5BcHBJbWFnZQp4aEE5Sm5wc2dPQzZ1b0RoeCtDdEhRYzQ2VjF5NUNBZ2FoWEVQRldrS1JGd0xNalFSeExWbkk5SENERElYR1E4eXZzMTBPY1RscmlFNVhQR1M0Y2NDdz09Cg==",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.4/AnotherWorldbuilder_0.3.4_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVlZZWkvS0ZSUnliL1BjVm4zUVV3QU5TZ1ZrWEY5SXg4QTFCeldiMHpYQVVhT0FwVzNFMjE1ZkFQM2pEeXhaUXNSYXVDUVZadUc3LzU5bW9vUlM2TWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM2ODE5CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNV9hbWQ2NC5BcHBJbWFnZQprQklRQjlXZjFpZWdlakthdGt0ZXdyY3p4eGZ5UmNQZkg3UzRoakFRL1pDNUVwQU5lV0RIc0lzcTlmeGhmMnU3UmNxRXAvZzVrRnBOUitEUFRXeU5BUT09Cg==",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.5/AnotherWorldbuilder_0.3.5_amd64.AppImage"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVdxOHV0QVNmekFNd2F0MDJmZTJUWHkvOWN1NDNOanplMFdOTnhVd1I4QXowN1EwTE1lQ2JLb2xnMitTbTNOcVlHcGhBM0FualgwVnVRR0NDSHpKSHcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM1MzExCWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNF94NjQtc2V0dXAuZXhlCmRkZHBoQlNzMWRCYjZ6MlZYZFpqVXpBWk5WMTU3MDczNHoyRzkvS2R0TGxDODJ2bGlmK0t6c3VnSEZtOUx1Zko1dERYU3MrcGRHTGZhSUpPTnh3ZkJBPT0K",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.4/AnotherWorldbuilder_0.3.4_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVRqdThSVEpMYmNIemRNSGJiV21PSVYrQ3FYd1A4SHFSUlZCWldDeG1NbUdqb3M0b0VDNkFmakZRU3l2RVpaaWZSMWR4SDJ0bzhWd2k2eDU5OXduSGc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM4MTkyCWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuNV94NjQtc2V0dXAuZXhlCk5Sd0xzQjRUSGs1a09mUDVPRlhraFFkVnpVSXdKNlpPMUhaMUJmaldEak42c3ZWTXJwcTZLcnBHT2g5V0toVDZHaGc2clNXKzBDWjYyVDU4VmJTaUJBPT0K",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.5/AnotherWorldbuilder_0.3.5_x64-setup.exe"
     }
   }
 }
