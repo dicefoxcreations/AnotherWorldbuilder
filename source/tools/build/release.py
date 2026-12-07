@@ -31,7 +31,9 @@ import tempfile
 import time
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+# The folder it is started from, links not followed: started from a working
+# copy that links the sources in, it builds and tests there.
+ROOT = Path(__file__).absolute().parents[2]
 PROGRAMS = ROOT.parent / "programs"
 APP = ROOT / "apps/desktop"
 REPO = "dicefoxcreations/AnotherWorldbuilder"
