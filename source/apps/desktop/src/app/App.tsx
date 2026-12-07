@@ -12,6 +12,7 @@ import {
 import { MainMenu } from "./MainMenu";
 import { FAST_MS, pace, SLOW_MS } from "./live";
 import { HeaderBar } from "./HeaderBar";
+import { AssistantGate } from "./AssistantGate";
 import { HeaderSlot } from "./HeaderTools";
 import { ArticleArea } from "../features/wiki/Article";
 import { FindBar } from "../shared/ui/FindBar";
@@ -793,6 +794,8 @@ export default function App() {
     {/* Outside the world's dice: opening a world puts them around the
         page — what stands over it stays, the fox goes on building. */}
     {transfer && !opening && transfer.world === openWorld && <div className="transfer-note" role="status">{transferText(transfer)}</div>}
+    {/* Outside the frame, which may be inert: a program asking in is always answerable. */}
+    <AssistantGate onError={report} />
     {movingWorld && <div className="dialog-backdrop online-status" role="alertdialog" aria-modal="true" aria-label="Moving the world">
       <FoxLoader progress={movingWorld.share} label={`Moving ${movingWorld.name} …`} detail={movingWorld.share === null ? "Closed meanwhile; nobody works in it." : undefined} />
     </div>}

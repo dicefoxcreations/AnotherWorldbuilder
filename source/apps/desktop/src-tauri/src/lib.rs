@@ -26,6 +26,12 @@ mod views;
 mod mailbox;
 #[cfg(feature = "gui")]
 mod browser;
+#[cfg(feature = "gui")]
+mod inspector;
+#[cfg(feature = "gui")]
+mod assistant;
+#[cfg(feature = "gui")]
+mod mcp;
 mod keeper;
 pub mod server;
 mod dedicated;
@@ -34,9 +40,17 @@ mod android;
 #[cfg(all(feature = "gui", not(any(target_os = "android", target_os = "ios"))))]
 mod tray;
 
+/// `--mcp`: the app as an MCP server for an AI tool, speaking over standard
+/// input and output, without a window — see `mcp`. The exit code.
+#[cfg(feature = "gui")]
+pub fn run_mcp() -> i32 {
+    mcp::run()
+}
+
 /// AW Server on this computer, instead of the app — see `tray`.
 #[cfg(all(feature = "gui", not(any(target_os = "android", target_os = "ios"))))]
 pub fn run_server(hidden: bool) {
+    inspector::guard();
     tray::run(hidden)
 }
 
@@ -2286,6 +2300,8 @@ mod window_tests;
 #[cfg(feature = "gui")]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // First of all: whether the web view may open its inspector (`inspector`).
+    inspector::guard();
     let builder = tauri::Builder::default();
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     let builder = if profile::profile_root().is_none() { builder
@@ -2317,6 +2333,7 @@ pub fn run() {
         .setup(|app| {
             let _ = APP.set(app.handle().clone());
             browser::start(app.handle());
+            assistant::start(app.handle());
             if let Err(e) = network::start(app.handle()) {
                 applog::line("network", &e.0);
             }
@@ -2366,6 +2383,13 @@ pub fn run() {
             server_launch,
             browser::browser_settings,
             browser::browser_enable,
+            inspector::developer_settings,
+            inspector::developer_inspector,
+            assistant::assistant_settings,
+            assistant::assistant_enable,
+            assistant::assistant_answer,
+            assistant::assistant_disconnect,
+            assistant::assistant_waiting,
             network::network_enable,
             network::network_internet,
             network::network_port,

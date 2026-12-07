@@ -1400,15 +1400,16 @@ svg.graph.fit { max-width: 100%; height: auto; }
 .bound-value { font-weight: 500; }
 /* The infobox while editing: the box as it is read, its values fields that
    look like values until one points at them. */
-/* Outline, not border: the field takes exactly the room the value takes when read. */
-.infobox.editing .infobox-row dd input, .infobox.editing .infobox-row dd select, .infobox.editing .infobox-row dd textarea {
+/* Outline, not border: the field takes exactly the room the value takes when read.
+   Not the search of a ＋ menu, which opens over the row: it stays a field. */
+.infobox.editing .infobox-row dd :is(input, select, textarea):not(:where(.pick-menu *)) {
   width: 100%; height: auto; min-height: 0; padding: 0; margin: 0; font: inherit; font-size: 14px; line-height: inherit; color: var(--text);
   background: transparent; border: 0; border-radius: 3px; outline: 1px solid transparent; outline-offset: 2px; }
 .infobox.editing .infobox-row dd select { appearance: none; color: var(--accent); cursor: pointer; }
-.infobox.editing .infobox-row dd :is(input, select, textarea):hover { outline-color: var(--border); }
-.infobox.editing .infobox-row dd :is(input, select, textarea):focus { outline-color: var(--accent); background: var(--sunken); }
+.infobox.editing .infobox-row dd :is(input, select, textarea):not(:where(.pick-menu *)):hover { outline-color: var(--border); }
+.infobox.editing .infobox-row dd :is(input, select, textarea):not(:where(.pick-menu *)):focus { outline-color: var(--accent); background: var(--sunken); }
 /* Only some of a document the reader's: what is not stands back, what is shows its field. */
-.infobox.editing:has(.infobox-row.locked) .infobox-row:not(.locked) dd :is(input, select, textarea) { outline-color: var(--border); }
+.infobox.editing:has(.infobox-row.locked) .infobox-row:not(.locked) dd :is(input, select, textarea):not(:where(.pick-menu *)) { outline-color: var(--border); }
 .infobox-row.locked, .property-row.locked, .block-part.locked { opacity: .55; }
 .yours { display: flex; align-items: center; gap: 6px; margin: 2px 0 10px; }
 .number-input { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; }
@@ -1419,6 +1420,8 @@ svg.graph.fit { max-width: 100%; height: auto; }
 /* Several documents: each one taken out with ×, more added with ＋. */
 .multi-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .multi-pick .pick { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); white-space: nowrap; padding: 1px 2px 1px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--accent-soft); }
+/* In a box of fixed width a long name wraps inside its pill instead of running out of the box. */
+.infobox .multi-pick .pick { white-space: normal; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; border-radius: 12px; }
 .multi-pick .pick-x { border: 0; background: transparent; padding: 0 5px; height: auto; min-height: 0; color: var(--muted); font-size: 13px; line-height: 1; }
 .multi-pick .pick-x:hover { color: var(--text); }
 /* A delete asked for once: it says so, the second click does it. */
@@ -2189,3 +2192,10 @@ button.region-access:hover .bubble { border-color: var(--accent-line); }
 .trash-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 .trash-list .trash-name { font-weight: 600; }
 .trash-list .trash-actions { margin-left: auto; display: flex; gap: 6px; }
+
+/* A program let in through the assistants' door: always in sight, cut off with a click. */
+.assistant-bar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 8px;
+  max-width: calc(100vw - 32px); padding: 6px 8px 6px 12px; border-radius: 999px; font-size: 13px;
+  background: var(--card); border: 1px solid var(--accent-line); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.assistant-bar > span { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.assistant-who { display: inline-flex; align-items: center; gap: 8px; }
