@@ -40,7 +40,8 @@ pub(crate) const DOOR_FILE: &str = "assistant-door.json";
 const ASK_FOR: Duration = Duration::from_secs(180);
 /// The first line must come at once; a long one is no hello.
 const HELLO_WITHIN: Duration = Duration::from_secs(20);
-const LONGEST_LINE: u64 = 16 * 1024 * 1024;
+/// Each message — an image travels in one, as base64.
+const LONGEST_LINE: u64 = 64 * 1024 * 1024;
 
 /// What the configuration keeps.
 #[derive(Serialize, Deserialize, Default)]
@@ -266,12 +267,24 @@ fn send(stream: &mut TcpStream, value: serde_json::Value) -> std::io::Result<()>
     stream.write_all(&line)
 }
 
+/// One message, at most `LONGEST_LINE` long — the limit counts per line, not per connection.
+fn read_line(reader: &mut BufReader<TcpStream>, line: &mut String) -> std::io::Result<usize> {
+    let n = reader.by_ref().take(LONGEST_LINE).read_line(line)?;
+    if n as u64 == LONGEST_LINE && !line.ends_with('\n') {
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "message too long"));
+    }
+    Ok(n)
+}
+
+/// The tools that change a world — only for a connection let in to write.
+pub(crate) const WRITING: [&str; 4] = ["save_document", "create_document", "upload_image", "set_document_image"];
+
 fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
     let _ = stream.set_read_timeout(Some(HELLO_WITHIN));
     let Ok(reading) = stream.try_clone() else { return };
-    let mut reader = BufReader::new(reading.take(LONGEST_LINE));
+    let mut reader = BufReader::new(reading);
     let mut first = String::new();
-    if reader.read_line(&mut first).is_err() {
+    if read_line(&mut reader, &mut first).is_err() {
         return;
     }
     let Ok(Knock { hello }) = serde_json::from_str::<Knock>(first.trim()) else { return };
@@ -318,7 +331,7 @@ fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
         let mut line = String::new();
         loop {
             line.clear();
-            match reader.read_line(&mut line) {
+            match read_line(&mut reader, &mut line) {
                 Ok(0) | Err(_) => break,
                 Ok(_) => {}
             }
@@ -332,7 +345,7 @@ fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
             let reply = match serde_json::from_str::<Call>(line.trim()) {
                 Err(e) => serde_json::json!({ "id": null, "error": format!("Not understood: {e}") }),
                 Ok(call) => {
-                    let writes = matches!(call.tool.as_str(), "save_document" | "create_document");
+                    let writes = WRITING.contains(&call.tool.as_str());
                     let done = match profile::store(app) {
                         Ok(store) => tauri::async_runtime::block_on(run_tool(&store, grant, &name, &call.tool, call.args)),
                         Err(e) => Err(e),
@@ -454,8 +467,7 @@ async fn open_code(store: &Store, world: &str, id: &str) -> Answer<serde_json::V
 }
 
 pub(crate) async fn run_tool(store: &Store, grant: Grant, session: &str, tool: &str, args: serde_json::Value) -> Answer<serde_json::Value> {
-    let writing = matches!(tool, "save_document" | "create_document");
-    if writing && grant != Grant::Write {
+    if WRITING.contains(&tool) && grant != Grant::Write {
         return Err(AppError("This connection was let in to read only. Ask for writing in the app: disconnect it and allow it again.".into()));
     }
     match tool {
@@ -545,6 +557,53 @@ pub(crate) async fn run_tool(store: &Store, grant: Grant, session: &str, tool: &
             let id = id.as_str().unwrap_or_default().to_string();
             let opened = open_code(store, &world, &id).await?;
             Ok(serde_json::json!({ "id": id, "code": opened["code"] }))
+        }
+        "upload_image" => {
+            let world = world_arg(store, &args)?;
+            let name = text_arg(&args, "name")?;
+            let data = text_arg(&args, "data")?;
+            // A folder of the gallery, by its name or id; none: at the top.
+            let folder = match args.get("folder").and_then(|v| v.as_str()).map(str::trim).filter(|f| !f.is_empty()) {
+                None => String::new(),
+                Some(asked) => {
+                    let folders: Vec<serde_json::Value> =
+                        serde_json::from_value(world_do(store, &world, "gallery_folders", serde_json::json!({})).await?).unwrap_or_default();
+                    folders
+                        .iter()
+                        .find(|f| f["id"] == asked || f["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(asked)))
+                        .and_then(|f| f["id"].as_str())
+                        .map(str::to_string)
+                        .ok_or_else(|| AppError(format!("There is no gallery folder “{asked}”.")))?
+                }
+            };
+            let id = world_do(store, &world, "image_put", serde_json::json!({ "name": name, "folder": folder, "data": data })).await?;
+            Ok(serde_json::json!({ "image": id }))
+        }
+        "set_document_image" => {
+            let world = world_arg(store, &args)?;
+            let id = text_arg(&args, "id")?;
+            let image = text_arg(&args, "image")?;
+            // The document's image field: the one named, else its type's first.
+            let seen = world_do(store, &world, "view_texts", serde_json::json!({ "previewAs": null, "ids": [id] })).await?;
+            let type_id = seen["articles"][0]["article_type"]
+                .as_str()
+                .map(str::to_string)
+                .ok_or_else(|| AppError(format!("There is no document “{id}”.")))?;
+            let all = templates(store, &world).await?;
+            let t = types::effective(&all, type_in(&all, &type_id)?);
+            let asked = args.get("field").and_then(|v| v.as_str()).map(str::trim).filter(|f| !f.is_empty());
+            let field = t
+                .properties
+                .iter()
+                .filter(|p| matches!(p.kind, aw_model::FieldKind::Image { .. }))
+                .find(|p| asked.is_none_or(|a| p.label.eq_ignore_ascii_case(a) || p.key == a))
+                .ok_or_else(|| AppError("This document's type has no such image field.".into()))?;
+            world_do(store, &world, "image_field_set", serde_json::json!({ "article": id, "field": field.key, "image": image })).await?;
+            Ok(serde_json::json!({ "field": field.label, "image": image }))
+        }
+        "list_image_folders" => {
+            let world = world_arg(store, &args)?;
+            world_do(store, &world, "gallery_folders", serde_json::json!({})).await
         }
         _ => Err(AppError(format!("There is no tool “{tool}”."))),
     }
