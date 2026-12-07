@@ -107,10 +107,48 @@ fn tools() -> Value {
 Needs writing allowed in the app. Saved as a version the user can review and undo. {CODE_HELP}"),
           "inputSchema": schema(json!({ "world": world, "id": { "type": "string" }, "code": { "type": "string", "description": "The whole document as code." } }), &["world", "id", "code"]),
           "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+        { "name": "list_image_folders", "description": "The folders of a world's image gallery (id, name, parent). Only the game master sees them.",
+          "inputSchema": schema(json!({ "world": world }), &["world"]), "annotations": { "readOnlyHint": true } },
+        { "name": "upload_image", "description": "Uploads an image file from this device into the world's gallery; returns its id (img:…). Needs writing allowed in the app.",
+          "inputSchema": schema(json!({
+              "world": world,
+              "path": { "type": "string", "description": "The image file on this device (PNG, JPEG, WebP, GIF)." },
+              "name": { "type": "string", "description": "Its name in the gallery; default: the file's name." },
+              "folder": { "type": "string", "description": "A gallery folder's name or id; default: the top." }
+          }), &["world", "path"]), "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+        { "name": "set_document_image", "description": "Sets a document's image property (its type's \"Image\" field unless another is named) to an uploaded image. Needs writing allowed in the app.",
+          "inputSchema": schema(json!({
+              "world": world,
+              "id": { "type": "string", "description": "The document's id (art:…)." },
+              "image": { "type": "string", "description": "The image's id (img:…), as upload_image gives it." },
+              "field": { "type": "string", "description": "Which image property, by name; default: the first." }
+          }), &["world", "id", "image"]), "annotations": { "readOnlyHint": false, "destructiveHint": false } },
         { "name": "create_document", "description": "Creates a document of a type, as the type starts it; returns its id and code — fill it in with save_document. Needs writing allowed in the app.",
           "inputSchema": schema(json!({ "world": world, "type": { "type": "string", "description": "The type's id or name." }, "name": { "type": "string" } }), &["world", "type", "name"]),
           "annotations": { "readOnlyHint": false, "destructiveHint": false } }
     ])
+}
+
+/// The largest image sent: well within one message (`assistant::LONGEST_LINE`) as base64.
+const LARGEST_IMAGE: u64 = 40 * 1024 * 1024;
+
+/// `upload_image` as the app takes it: the file's content instead of its path.
+fn image_args(mut args: Value) -> Result<Value, String> {
+    use base64::Engine;
+    let path = std::path::PathBuf::from(args["path"].as_str().ok_or("“path” is missing.")?);
+    let size = std::fs::metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?.len();
+    if size > LARGEST_IMAGE {
+        return Err(format!("This image is larger than {} MB.", LARGEST_IMAGE / 1024 / 1024));
+    }
+    let bytes = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let map = args.as_object_mut().ok_or("The arguments are no object.")?;
+    if map.get("name").and_then(Value::as_str).is_none_or(|n| n.trim().is_empty()) {
+        let stem = path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "image".into());
+        map.insert("name".into(), stem.into());
+    }
+    map.remove("path");
+    map.insert("data".into(), base64::engine::general_purpose::STANDARD.encode(bytes).into());
+    Ok(args)
 }
 
 fn result_text(value: &Value) -> String {
@@ -162,7 +200,10 @@ pub fn run() -> i32 {
             "tools/call" => {
                 let tool = params["name"].as_str().unwrap_or_default().to_string();
                 let args = params.get("arguments").cloned().unwrap_or(json!({}));
+                // A file is read here, on this side: the app is given its content, never a path.
+                let args = if tool == "upload_image" { image_args(args) } else { Ok(args) };
                 let done = (|| {
+                    let args = args?;
                     if line.is_none() {
                         line = Some(Line::knock(&client)?);
                     }
@@ -192,3 +233,7 @@ pub fn run() -> i32 {
     }
     0
 }
+
+#[cfg(test)]
+#[path = "mcp_tests.rs"]
+mod tests;
