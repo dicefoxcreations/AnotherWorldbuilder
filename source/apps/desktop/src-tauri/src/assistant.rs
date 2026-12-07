@@ -29,7 +29,9 @@ use std::net::{Shutdown, TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{mpsc, Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
-use tauri::{Emitter, Manager};
+use tauri::Emitter;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+use tauri::Manager;
 
 const SETTINGS_FILE: &str = "assistant.json";
 /// Where the door is and its secret, for this start — read by `mcp`.
@@ -287,6 +289,8 @@ fn serve(app: &tauri::AppHandle, mut stream: TcpStream) {
     let knocking = Knocking { id, client: client.clone(), pid: hello.pid };
     state().asking.insert(id, (tx, knocking.clone()));
     let _ = app.emit("assistant-ask", knocking);
+    // A desktop window comes forward; a phone's app has no such thing.
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.unminimize();
         let _ = w.request_user_attention(Some(tauri::UserAttentionType::Critical));
