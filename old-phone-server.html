@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn an old Android phone into a server for your group – AnotherWorldbuilder</title>
+<meta name="description" content="No NAS, no home server? An old Android phone runs AW Server, the server of AnotherWorldbuilder, so your group's worlds stay reachable while your computer is off. Step-by-step guide with screenshots.">
+<link rel="canonical" href="https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html">
+<link rel="icon" type="image/png" href="img/logo-256.png">
+<meta name="theme-color" content="#17120f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AnotherWorldbuilder">
+<meta property="og:title" content="Turn an old Android phone into a server for your group">
+<meta property="og:description" content="AW Server comes with the AnotherWorldbuilder app. A spare phone on the charger keeps your campaign's worlds online – no NAS, no account.">
+<meta property="og:url" content="https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html">
+<meta property="og:image" content="https://dicefoxcreations.github.io/AnotherWorldbuilder/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --base: #17120f; --sunken: #1c1714; --card: #221c19; --raised: #322c28;
+  --border: #423c37; --text: #eee3d6; --muted: #a79e94; --heading: #f3c98b;
+  --accent: #e0a14a; --accent-soft: #372918; --accent-line: #7c5a2d; --on-accent: #22180b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--base); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { color: var(--heading); line-height: 1.2; margin: 0; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 12px; }
+h3 { font-size: 19px; margin-bottom: 6px; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 19px; max-width: 46em; }
+
+/* top */
+.top { display: flex; align-items: center; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+.top img { width: 40px; height: 40px; }
+.top b { color: var(--heading); font-size: 18px; }
+.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--text); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 48px 0 40px; }
+.hero h1 { font-size: clamp(38px, 6vw, 64px); letter-spacing: -0.01em; margin-bottom: 14px; }
+.hero .lead { font-size: 21px; color: var(--text); opacity: .9; }
+.hero-logo { width: 260px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--accent-line); color: var(--text); background: var(--card);
+}
+.btn:hover { background: var(--raised); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.platforms { color: var(--muted); font-size: 15px; }
+.note {
+  border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 10px;
+  padding: 12px 16px; font-size: 15px; margin-top: 18px; max-width: 46em;
+}
+.shot { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+
+section { padding: 64px 0; }
+section.alt { background: var(--sunken); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+.card p { color: var(--muted); margin: 0; font-size: 16px; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.places .need { margin-top: 12px; font-size: 14px; color: var(--text); opacity: .75; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+ul.plain { padding-left: 20px; margin: 0; }
+ul.plain li { margin-bottom: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 16px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+code { background: var(--raised); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+
+.support { text-align: center; }
+.support .lead { margin: 0 auto 22px; }
+
+footer { padding-top: 36px; padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+footer p { margin-bottom: 6px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 24px; }
+  .hero-logo { width: 160px; order: -1; }
+  .gallery, .places, .cols { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+}
+
+.guide { max-width: 860px; }
+.guide h2 { margin-top: 48px; }
+.guide h2 .n { color: var(--accent); margin-right: 10px; }
+.guide p, .guide li { color: var(--text); }
+.guide .muted { color: var(--muted); }
+.step { display: grid; grid-template-columns: 1fr 270px; gap: 28px; align-items: start; margin-top: 14px; }
+.step.wide { grid-template-columns: 1fr; }
+.step img { border: 1px solid var(--border); border-radius: 14px; }
+.step.wide img { max-width: 560px; }
+.crumbs { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.tip { border-left: 3px solid var(--accent-line); padding: 4px 0 4px 16px; margin: 14px 0; color: var(--muted); }
+@media (max-width: 760px) { .step { grid-template-columns: 1fr; } .step img { max-width: 300px; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="img/logo-256.png" alt="" width="40" height="40"><b>AnotherWorldbuilder</b></a>
+  <nav>
+    <a href="./#features">Features</a>
+    <a href="./#where">Where worlds live</a>
+    <a href="./#download">Download</a>
+    <a href="./#support">Support</a>
+    <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap guide">
+  <p class="crumbs"><a href="./">AnotherWorldbuilder</a> › Guides</p>
+  <h1 style="font-size:clamp(32px,5vw,48px);margin:10px 0 16px">Turn an old Android phone into a server for your group</h1>
+  <p class="lead">A world on a server stays reachable while the GM's computer is off – players can read up and write between sessions. You don't need a NAS or a home server for that: <b>AW Server</b> comes with the app, and an old phone on its charger is enough.</p>
+
+  <h2>What you need</h2>
+  <ul class="plain">
+    <li>An Android phone with <b>Android 8.0 or later</b> – one you don't use any more is ideal.</li>
+    <li>Its charger, and a place with <b>Wi-Fi</b> where it can stay.</li>
+    <li>The file <code>AnotherWorldbuilder_&lt;version&gt;_android.apk</code> from the <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest">latest release</a>.</li>
+    <li>AnotherWorldbuilder on your own computer, where you play as GM.</li>
+  </ul>
+
+  <h2><span class="n">1</span>Install the app on the phone</h2>
+  <p>Open the APK on the phone and allow installing it when Android asks. Two icons appear: <b>AnotherWorldbuilder</b>, the app, and <b>AW Server</b>, the server. For this guide you only need AW Server.</p>
+
+  <h2><span class="n">2</span>Set up AW Server</h2>
+  <div class="step">
+    <div>
+      <p>Open <b>AW Server</b> and tap <b>Set up server</b>.</p>
+      <ul class="plain">
+        <li><b>Admin ID:</b> the ID of the profile you use as GM. On your computer, open your profile (the round button top right) and copy the ID – <code>id:</code> and 16 characters. If the app on this phone has a profile of its own, its ID is filled in; replace it with yours.</li>
+        <li><b>Server name:</b> what your group sees, such as <i>Our table</i>.</li>
+        <li><b>Port:</b> leave it at 7447.</li>
+      </ul>
+      <p>Save with the check mark at the top.</p>
+    </div>
+    <img src="img/phone/01-options.png" width="540" height="1101" alt="AW Server options: admin ID, server name Our table, port 7447" loading="lazy">
+  </div>
+
+  <h2><span class="n">3</span>Keep it running</h2>
+  <div class="step">
+    <div>
+      <p>Open <b>Advanced options</b> and switch on <b>Resume hosting after a device restart</b>. Leave <b>Run only on Wi-Fi</b> on: the server then never uses mobile data, and waits when the Wi-Fi is gone.</p>
+      <p>Save again.</p>
+    </div>
+    <img src="img/phone/02-advanced.png" width="540" height="1101" alt="Advanced options: Run only on Wi-Fi and Resume hosting after a device restart switched on" loading="lazy">
+  </div>
+  <div class="step">
+    <div>
+      <p>Then tap <b>Battery settings</b>, choose AnotherWorldbuilder and set <b>Allow background usage</b> to <b>Unrestricted</b>. Otherwise Android may put the server to sleep.</p>
+      <p class="tip">Some makers add battery savers of their own – Samsung, Xiaomi, Huawei, OnePlus and others. If the server stops by itself after a while, exempt AnotherWorldbuilder there as well; <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a> shows where these settings are for each brand.</p>
+    </div>
+    <img src="img/phone/03-battery.png" width="540" height="1101" alt="Android battery settings with Unrestricted selected for AnotherWorldbuilder" loading="lazy">
+  </div>
+
+  <h2><span class="n">4</span>Start the server</h2>
+  <div class="step">
+    <div>
+      <p>Back on the start screen of AW Server, tap <b>Start server</b>. It shows <b>Running</b>, and a notification stays as long as it runs – with <b>Stop server</b> in it. The screen can go off and the app can be closed; the server keeps running.</p>
+      <img src="img/phone/05-notification.png" width="500" height="207" alt="Notification: Our table, Running, Port 7447, Stop server" loading="lazy" style="max-width:340px;margin-top:10px">
+    </div>
+    <img src="img/phone/04-running.png" width="540" height="586" alt="AW Server showing Running on port 7447" loading="lazy">
+  </div>
+
+  <h2><span class="n">5</span>Connect from your computer</h2>
+  <div class="step">
+    <div>
+      <p>In the app on your computer, choose <b>Add server</b> on the start page and enter the phone's address in your home network, such as <code>192.168.0.20</code>. You find it in the phone's Wi-Fi details or in your router.</p>
+      <p>Instead of the address you can use the <b>connection code</b>: in AW Server under <b>Options → Connection → Copy connection code</b>. It holds the server's addresses, so it also helps when the phone's address changes.</p>
+      <img src="img/phone/06-connection.png" width="480" height="230" alt="AW Server options, Connection: the connection code and Copy connection code" loading="lazy" style="max-width:340px;margin-top:10px">
+    </div>
+    <img src="img/phone/07-add-server.png" width="540" height="756" alt="The Add server dialog with the address 192.168.0.20" loading="lazy">
+  </div>
+  <div class="step">
+    <div>
+      <p>The server appears under <b>Servers</b> with its name – and with <i>admin</i> for you, because your ID is its admin ID. With <b>Manage</b> you decide which GMs may bring worlds, which worlds are closed, who is turned away.</p>
+      <p class="muted">The screenshots show the app on a phone; on a computer it looks the same.</p>
+    </div>
+    <img src="img/phone/08-server-added.png" width="540" height="436" alt="Your worlds: the server Our table, reached, with admin rights" loading="lazy">
+  </div>
+
+  <h2><span class="n">6</span>Bring your world onto it</h2>
+  <div class="step wide">
+    <div>
+      <p>Open your world on the computer and choose <b>Options → World → Where it lives → Move or copy …</b>, then the server. The world now lives on the phone; you and your players open it through the server. Players add the server the same way and ask to join – you let them in.</p>
+    </div>
+    <img src="img/phone/09-move-or-copy.png" width="760" height="316" alt="The Move or copy dialog of a world" loading="lazy">
+  </div>
+
+  <h2>Players who aren't at home</h2>
+  <p>In your home network everything works as above. For players elsewhere, the phone must be reachable from the internet – as with any server:</p>
+  <ul class="plain">
+    <li>Give the phone a <b>fixed address</b> in your router (often called DHCP reservation), so it keeps the same one.</li>
+    <li><b>Forward port 7447, UDP and TCP</b>, on the router to the phone. If you have a fixed name such as a DynDNS address, enter it with its port under <b>Options → Advanced options → Public address</b>.</li>
+    <li>Often the <b>connection code</b> gets through even without forwarding; a forwarded port or IPv6 makes it reliable.</li>
+    <li>Guest Wi-Fi networks often block connections between devices – keep the phone on your normal Wi-Fi.</li>
+  </ul>
+  <p>More on ports and addresses: <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder/blob/main/source/docs/server-setup.md">Running a server</a>.</p>
+
+  <h2>Good to know</h2>
+  <ul class="plain">
+    <li><b>Battery:</b> a phone that is always charging ages its battery faster. If your phone offers a charging limit or battery protection (for example charging only to 80 %), switch it on. Put the phone somewhere cool and open, not under a pile of books. If the battery ever bulges, unplug the phone and stop using it.</li>
+    <li><b>Backups:</b> now and then, stop the server and choose <b>Options → Export server backup</b>. Keep the ZIP somewhere else – it contains the server's private identity, so keep it private. The backup also works with AW Server on Linux, Windows or Docker, if you move on to another machine later.</li>
+    <li><b>Never just uninstall:</b> uninstalling the app removes the server's worlds from the phone. Export a backup first.</li>
+    <li><b>Updates:</b> install a newer APK over the old one; the server keeps its worlds and settings. Keep the apps and the server on the same version; each release says whether the server has to be updated too.</li>
+  </ul>
+
+  <p style="margin-top:40px"><a class="btn primary" href="https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest">Download AnotherWorldbuilder</a></p>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 DiceFox Creations · Open source under the <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder/blob/main/LICENSE">GNU GPL v3.0</a>; the name and the DiceFox logo are not part of the license · <a href="./">AnotherWorldbuilder</a></p>
+</footer>
+</body>
+</html>
