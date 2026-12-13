@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dicefoxcreations.github.io/AnotherWorldbuilder/sitemap.xml

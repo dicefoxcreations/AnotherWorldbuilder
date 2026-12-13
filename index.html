@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnotherWorldbuilder – worldbuilding app and campaign wiki for tabletop RPGs</title>
+<meta name="description" content="A free worldbuilding app and campaign wiki for D&amp;D and other tabletop RPGs: maps, timelines, family trees, stat blocks and dice. For Linux, Windows and Android – no account, your data stays with you.">
+<link rel="canonical" href="https://dicefoxcreations.github.io/AnotherWorldbuilder/">
+<link rel="icon" type="image/png" href="img/logo-256.png">
+<meta name="theme-color" content="#17120f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnotherWorldbuilder">
+<meta property="og:title" content="AnotherWorldbuilder – the wiki for your worlds and campaigns">
+<meta property="og:description" content="Worldbuilding app and campaign wiki for tabletop RPGs. Maps, timelines, relation graphs, stat blocks and dice – on Linux, Windows and Android, with no account.">
+<meta property="og:url" content="https://dicefoxcreations.github.io/AnotherWorldbuilder/">
+<meta property="og:image" content="https://dicefoxcreations.github.io/AnotherWorldbuilder/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="AnotherWorldbuilder: the DiceFox logo next to a world's start page with a map">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AnotherWorldbuilder",
+  "description": "Worldbuilding app and campaign wiki for tabletop role-playing games, with maps, timelines in custom calendars, relation graphs, stat blocks and dice. Runs on your own devices or your own server, without an account.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Linux, Windows, Android",
+  "url": "https://dicefoxcreations.github.io/AnotherWorldbuilder/",
+  "downloadUrl": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest",
+  "image": "https://dicefoxcreations.github.io/AnotherWorldbuilder/img/social.png",
+  "screenshot": "https://dicefoxcreations.github.io/AnotherWorldbuilder/img/world.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Organization", "name": "DiceFox Creations", "url": "https://github.com/dicefoxcreations" }
+}
+</script>
+<style>
+:root {
+  --base: #17120f; --sunken: #1c1714; --card: #221c19; --raised: #322c28;
+  --border: #423c37; --text: #eee3d6; --muted: #a79e94; --heading: #f3c98b;
+  --accent: #e0a14a; --accent-soft: #372918; --accent-line: #7c5a2d; --on-accent: #22180b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--base); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { color: var(--heading); line-height: 1.2; margin: 0; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 12px; }
+h3 { font-size: 19px; margin-bottom: 6px; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 19px; max-width: 46em; }
+
+/* top */
+.top { display: flex; align-items: center; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+.top img { width: 40px; height: 40px; }
+.top b { color: var(--heading); font-size: 18px; }
+.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--text); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 48px 0 40px; }
+.hero h1 { font-size: clamp(38px, 6vw, 64px); letter-spacing: -0.01em; margin-bottom: 14px; }
+.hero .lead { font-size: 21px; color: var(--text); opacity: .9; }
+.hero-logo { width: 260px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--accent-line); color: var(--text); background: var(--card);
+}
+.btn:hover { background: var(--raised); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.platforms { color: var(--muted); font-size: 15px; }
+.note {
+  border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 10px;
+  padding: 12px 16px; font-size: 15px; margin-top: 18px; max-width: 46em;
+}
+.shot { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+
+section { padding: 64px 0; }
+section.alt { background: var(--sunken); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+.card p { color: var(--muted); margin: 0; font-size: 16px; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.places .need { margin-top: 12px; font-size: 14px; color: var(--text); opacity: .75; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+ul.plain { padding-left: 20px; margin: 0; }
+ul.plain li { margin-bottom: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 16px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+code { background: var(--raised); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+
+.support { text-align: center; }
+.support .lead { margin: 0 auto 22px; }
+
+footer { padding-top: 36px; padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+footer p { margin-bottom: 6px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 24px; }
+  .hero-logo { width: 160px; order: -1; }
+  .gallery, .places, .cols { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <img src="img/logo-256.png" alt="" width="40" height="40">
+  <b>AnotherWorldbuilder</b>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#where">Where worlds live</a>
+    <a href="#download">Download</a>
+    <a href="#support">Support</a>
+    <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>The wiki for your worlds and campaigns</h1>
+      <p class="lead">AnotherWorldbuilder is a worldbuilding app and campaign wiki for tabletop role-playing games – on your computer or phone, with your data, together with your group.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest">Download – free</a>
+        <a class="btn" href="#try">Try the example world</a>
+      </div>
+      <p class="platforms">Linux · Windows · Android · your own server – no account needed</p>
+      <p class="note"><b>In development.</b> Not meant for real use yet: formats may change, and older worlds are not carried over when they do.</p>
+    </div>
+    <img class="hero-logo" src="img/logo.png" alt="The DiceFox: a fox with glasses holding a twenty-sided die with a whole world inside" width="512" height="512">
+  </div>
+  <div class="shot"><img src="img/world.png" alt="A world's start page with a map, places pinned on it and a timeline below" width="1200" height="800"></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything your world needs</h2>
+    <p class="lead">Places, people, factions, creatures, sessions – written down once, linked everywhere, and shown to each player only as far as they may see.</p>
+    <div class="features">
+      <div class="card"><h3>A wiki for the world</h3><p>Articles with types and properties you define yourself – character, place, faction, creature, session. Links, an infobox, an outline, search. Templates give you a start.</p></div>
+      <div class="card"><h3>Maps</h3><p>Pan and zoom, pins that lead to the article, regions, and layers that switch to the next map – the tower, then its cellar.</p></div>
+      <div class="card"><h3>Calendar and timeline</h3><p>In your world's own calendar: months, weekdays, eras and moons.</p></div>
+      <div class="card"><h3>Relation graphs</h3><p>Who is what to whom – characters and the organizations they are tied to, drawn and edited on the page. Family trees too.</p></div>
+      <div class="card"><h3>Stat blocks and dice</h3><p>Rolls you click in the text, a dice tray with log and favourites, 3D dice. Rules are data of the world: no game system is built in – it rolls what you write.</p></div>
+      <div class="card"><h3>Who sees what</h3><p>Sections for the GM only, for single players or for everyone, with read and write rights apart. Characters can be assigned to players.</p></div>
+      <div class="card"><h3>Writing together</h3><p>Everyone in the same article at once, with visible cursors – at the table, at home or over the internet.</p></div>
+      <div class="card"><h3>Versions and trash</h3><p>Everything is saved automatically. Earlier versions can be viewed; deleted articles wait in the trash.</p></div>
+      <div class="card"><h3>Images and packages</h3><p>A gallery per world, with location data removed. Types and articles go from one world to another as packages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <div class="gallery">
+      <figure><img src="img/character.png" alt="A character with a section only the GM sees and a family tree" width="1200" height="800" loading="lazy"><figcaption>A character: links, a section only the GM sees, the family tree</figcaption></figure>
+      <figure><img src="img/statblock.png" alt="A stat block with clickable rolls and the dice log" width="1200" height="800" loading="lazy"><figcaption>A stat block: the rolls in the text go to the dice log</figcaption></figure>
+      <figure><img src="img/timeline.png" alt="The timeline of the world's events" width="1200" height="800" loading="lazy"><figcaption>The timeline, in the world's own calendar and moons</figcaption></figure>
+      <figure><img src="img/worlds.png" alt="The start page with worlds on this device, in mailboxes and on a server" width="1200" height="560" loading="lazy"><figcaption>Your worlds, and where each one lives</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="where">
+  <div class="wrap">
+    <h2>Your world lives where you put it</h2>
+    <p class="lead">There is no account and no server of the maker. A world lives in one place – and only there, until you move it with one button.</p>
+    <div class="places">
+      <div class="card"><h3>This device</h3><p>A folder on your computer. Works offline. With the local network switched on, your app hosts the game for your group while it runs.</p><p class="need">You need: nothing.</p></div>
+      <div class="card"><h3>A server</h3><p>Always on, so players can work while the GM's computer is off. The server checks every request against what each player may see.</p><p class="need">You need: AW Server – it comes with the app, or runs in Docker on a NAS, home server or rented one.</p></div>
+      <div class="card"><h3>Mailboxes</h3><p>For a group that plays apart. The world stays with the GM; each player gets a mailbox in a shared cloud folder and works offline in it.</p><p class="need">You need: a cloud folder you can share.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap cols">
+    <div>
+      <h2>Your data stays yours</h2>
+      <ul class="plain">
+        <li>On a computer, everything lies in folders you choose; on Android, in the app's own storage.</li>
+        <li>A world is one SQLite file and a folder of pictures – plain and readable without the app.</li>
+        <li>No account, no ads, no tracking. The group connects directly or through what it runs itself.</li>
+        <li>The app contains no AI and sends nothing to AI services.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Looking for a worldbuilding tool?</h2>
+      <p>If you know online services such as World Anvil, Kanka, LegendKeeper or Obsidian Portal and want something that runs on your own devices instead – for a D&amp;D campaign, a homebrew setting or a novel's world – AnotherWorldbuilder is made for that.</p>
+      <p>It works for any game system: Dungeons &amp; Dragons 5e, Pathfinder, Call of Cthulhu, or rules of your own. A D&amp;D 5e template with types and outline comes with every release.</p>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <h2>Try the example world</h2>
+    <p class="lead"><i>The Gullwind Coast</i> is a small, made-up world: a map with places, a family with secrets, a creature with a stat block, events on a timeline and two sessions.</p>
+    <p>Download <code>Example-world.zip</code> from the <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest">latest release</a>, unzip it, create a new world in the app and choose <i>Options → Transfer → Import</i> → the folder <code>Example world.awpack</code>. Change it, take it apart, delete it.</p>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="lead">Free. All files are on the <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest">latest release</a> page on GitHub.</p>
+    <table>
+      <tr><th>File</th><th>For</th></tr>
+      <tr><td><code>…amd64.AppImage</code></td><td>Linux, no installation; updates itself</td></tr>
+      <tr><td><code>…amd64.deb</code></td><td>Linux (Debian, Ubuntu), installed</td></tr>
+      <tr><td><code>…x64-setup.exe</code></td><td>Windows installer, for the current user; updates itself</td></tr>
+      <tr><td><code>…android.apk</code></td><td>Android 8 or later – the app and AW Server</td></tr>
+      <tr><td><code>aw-server</code>, Docker</td><td>The server without a window, for a NAS or headless machine – also on <a href="https://hub.docker.com/r/dicefoxcreations/anotherworldbuilder-server">Docker Hub</a></td></tr>
+    </table>
+    <div class="buttons"><a class="btn primary" href="https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/latest">Go to the downloads</a></div>
+  </div>
+</section>
+
+<section id="support" class="support">
+  <div class="wrap">
+    <h2>Support AnotherWorldbuilder</h2>
+    <p class="lead">AnotherWorldbuilder is free, with no ads, no account and no paid features. If it is useful to you and your group, your support helps me keep working on it. Thank you!</p>
+    <a class="btn primary" href="https://www.paypal.com/donate/?hosted_button_id=HTEKPYALY2VZE">Support via PayPal</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 DiceFox Creations. All rights reserved. · <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder">AnotherWorldbuilder on GitHub</a></p>
+  <p>Conceived, designed and tested by DiceFox Creations; code and documentation are written with the help of the AI assistant Claude (Anthropic).</p>
+</footer>
+
+</body>
+</html>
