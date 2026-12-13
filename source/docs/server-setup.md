@@ -81,8 +81,8 @@ A world on a server lies there and nowhere else: GM and players open and edit it
 through the server, and no device keeps a copy of it — moving it there takes it off
 the GM's device. Without the server it stays closed. The server holds the worlds as
 plain files; protect its disk as you would any machine holding your campaign (disk
-encryption on the NAS volume). Update all apps and the server together: 0.2 speaks
-with 0.2 only.
+encryption on the NAS volume). Keep all apps and the server on the same minor
+version (now 0.3); each release says whether the server has to be updated too.
 
 **Backups.** The server backs up each world it holds by itself — daily, the last
 seven kept, until the world's GM changes it under *Options → World → Backups*. They lie

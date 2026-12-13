@@ -7,8 +7,7 @@
 <p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#try-the-example-world">Example world</a> · <a href="source/docs/server-setup.md">Run a server</a> · <a href="source/README.md">Build it yourself</a></p>
 
 > **In development.** Not meant for real use yet: formats may change,
-> and older worlds are not carried over when they do. Worlds of 0.1 come over
-> as a package (*Options → Transfer*).
+> and older worlds are not carried over when they do.
 
 <p align="center"><img src="source/docs/screenshots/world.png" width="820" alt="A world's start page with a map and its places"></p>
 
