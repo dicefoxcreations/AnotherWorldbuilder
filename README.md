@@ -70,7 +70,8 @@ there, and see only what they may. Offline play is what mailboxes are for.
   network by itself.
 - **Over the internet, directly:** the GM's device gets a code; players enter it.
   A forwarded port or IPv6 makes it reliable; often it works without.
-- **Through a server** of your own, as above.
+- **Through a server** of your own, as above – no NAS needed, an old Android phone will do:
+  [step-by-step guide](https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html).
 - **Through a shared cloud folder**, with mailboxes.
 
 <br clear="right">

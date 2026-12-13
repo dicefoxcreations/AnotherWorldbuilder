@@ -11,7 +11,8 @@ that runs Docker will do – a NAS, a home server, a small rented server.
 **Without Docker:** the same server comes with the app as **AW Server** – on Linux and
 Windows a menu entry of its own (or *Options → Network → Open AW Server*), with a symbol
 in the tray and, if wanted, starting with the computer; on Android a second icon, kept
-running as a service. Set the admin ID (on the same computer it is yours already), a name
+running as a service – an old phone on its charger makes a fine server
+([guide with screenshots](https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html)). Set the admin ID (on the same computer it is yours already), a name
 and the port there and start it; the tray's menu starts and stops it, too. The app on
 the same device keeps off AW Server's port by itself. The rest of this page – ports, the
 router, moving worlds onto it – applies all the same.
