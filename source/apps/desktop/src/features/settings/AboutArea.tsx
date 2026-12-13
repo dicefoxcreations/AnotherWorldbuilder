@@ -28,7 +28,7 @@ export function AboutArea({ name = "AnotherWorldbuilder", icon = logo }: { name?
         <img src={icon} alt="" width={96} height={96} />
         <h2>{name}{version && <small className="small"> {version}</small>}</h2>
       </div>
-      <p className="small">© 2026 DiceFox Creations. All rights reserved.</p>
+      <p className="small">© 2026 DiceFox Creations. Free software under the GNU GPL v3.0.</p>
       <button className="compact" onClick={() => invoke("app_log_open").catch(() => {})}>
         Open the log folder
       </button>

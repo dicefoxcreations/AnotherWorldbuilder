@@ -69,7 +69,7 @@ const js = [...seen.values()]
   .map(({ pkg, text }) => `------------------------------------------------------------------------\n${pkg.name} ${pkg.version} (${pkg.license})\n\n${text}\n`)
   .join("\n");
 
-const text = `AnotherWorldbuilder © 2026 DiceFox Creations. All rights reserved.
+const text = `AnotherWorldbuilder © 2026 DiceFox Creations. Free software under the GNU GPL v3.0.
 It is built with the third-party software listed below, each under its own
 license. Their copyright notices and license texts follow.
 

@@ -82,6 +82,7 @@ there, and see only what they may. Offline play is what mailboxes are for.
 - A world is one SQLite file and a folder of pictures: plain and readable without the app.
 - No account and no server of the maker. The group connects directly or through
   what it runs itself.
+- Open source under the GPL v3: the code is here to read, build and change.
 
 ## Try the example world
 
@@ -131,6 +132,24 @@ to you and your group, your support helps me keep working on it. Thank you!
 
 AnotherWorldbuilder is conceived, designed and tested by DiceFox Creations. Code and documentation are written with the help of the AI assistant Claude (Anthropic). The app itself contains no AI and sends nothing to AI services.
 
-## License
+## Source code and license
 
-© 2026 DiceFox Creations. All rights reserved — see [LICENSE](LICENSE).
+AnotherWorldbuilder is open source under the [GNU General Public License v3.0](LICENSE),
+Copyright © 2026 DiceFox Creations. You may use, study, share and modify it; anyone who
+distributes a modified version must publish its source code under the same license.
+[`source/`](source/) holds the code and the [build guide](source/README.md).
+
+**Name and logo.** As an additional term under section 7(e) of the GPL, the names
+"AnotherWorldbuilder", "AW Server" and "DiceFox" and the DiceFox logo are not licensed:
+modified versions must use a different name and logo and must not suggest that they come
+from this project. The DiceFox artwork – the app icons, `logo.png`, `aw-server.png` and the
+layers in `source/apps/desktop/src/assets/dicefox/` – is not covered by the GPL; it may be
+passed on only with unmodified copies of this repository and of the official releases.
+Official, signed releases come only from this repository.
+
+Third-party parts keep their own licenses: the libraries the app is built with are listed
+with their license texts in `programs/*/THIRD-PARTY-NOTICES.txt` and under *Options → About*
+in the app; the dice sound is from CC0 recordings.
+
+**Contributions.** Pull requests are not accepted for now. Ideas and bug reports are
+welcome as issues.

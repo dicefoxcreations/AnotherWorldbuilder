@@ -81,7 +81,7 @@
     <string name="server_platform">Android 8.0 and later</string>
     <string name="server_licenses">Third-party licenses</string>
     <string name="server_app_license">App license</string>
-    <string name="server_copyright">© 2026 DiceFox Creations. All rights reserved.</string>
+    <string name="server_copyright">© 2026 DiceFox Creations. Free software under the GNU GPL v3.0.</string>
     <string name="server_releases">Project and releases</string>
     <string name="server_close">Close</string>
     <string name="server_native_error">Could not load the server library: %1$s</string>
