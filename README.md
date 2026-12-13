@@ -4,7 +4,7 @@
 
 <p align="center">The wiki for your worlds and campaigns in tabletop role-playing games –<br>on your computer or phone, with your data, together with your group.</p>
 
-<p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#try-the-example-world">Example world</a> · <a href="source/docs/server-setup.md">Run a server</a> · <a href="source/README.md">Build it yourself</a></p>
+<p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#try-the-example-world">Example world</a> · <a href="source/docs/server-setup.md">Run a server</a> · <a href="source/README.md">Build it yourself</a> · <a href="#support-anotherworldbuilder">Support</a></p>
 
 > **In development.** Not meant for real use yet: formats may change,
 > and older worlds are not carried over when they do.
@@ -118,6 +118,13 @@ folder `D&D 5e.awpack`.
 | [`programs/`](programs/) | Checksums, license notices and server files of the current version; the programs themselves are under [Releases](../../releases/latest) |
 | [`templates/`](templates/) | Templates to start a world with |
 | [`source/`](source/) | Source code and [build guide](source/README.md) |
+
+## Support AnotherWorldbuilder
+
+AnotherWorldbuilder is free, with no ads, no account and no paid features. If it is useful
+to you and your group, your support helps me keep working on it. Thank you!
+
+[![PayPal: Support](https://img.shields.io/badge/PayPal-Support-f0b44c?style=for-the-badge&logo=paypal&logoColor=white&labelColor=17130f)](https://www.paypal.com/donate/?hosted_button_id=HTEKPYALY2VZE)
 
 ## Made with AI support
 
