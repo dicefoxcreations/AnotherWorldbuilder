@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnotherWorldbuilder – free, open-source worldbuilding app and campaign wiki for tabletop RPGs</title>
-<meta name="description" content="A free, open-source worldbuilding app and campaign wiki for D&amp;D and other tabletop RPGs: maps, timelines, family trees, stat blocks and dice. For Linux, Windows and Android – no account, your data stays with you.">
+<meta name="description" content="A free, open-source worldbuilding app and campaign wiki for D&amp;D and other tabletop RPGs: maps, timelines, family trees, stat blocks and dice. For Linux, Windows and Android – no account, your data stays with you, and your group's server can even be an old phone.">
 <link rel="canonical" href="https://dicefoxcreations.github.io/AnotherWorldbuilder/">
 <link rel="icon" type="image/png" href="img/logo-256.png">
 <meta name="theme-color" content="#17120f">
@@ -92,6 +92,13 @@ section.alt { background: var(--sunken); border-top: 1px solid var(--border); bo
 .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
 .card p { color: var(--muted); margin: 0; font-size: 16px; }
+.phone { display: grid; grid-template-columns: 1fr 250px; gap: 32px; align-items: center; margin-top: 34px; background: var(--card); border: 1px solid var(--accent-line); border-radius: 14px; padding: 28px 30px; }
+.phone h3 { font-size: 26px; margin: 0 0 10px; }
+.phone p { color: var(--muted); margin: 0 0 12px; }
+.phone ul { margin: 0 0 6px; padding-left: 20px; color: var(--text); }
+.phone li { margin: 4px 0; }
+.phone img { border: 1px solid var(--border); border-radius: 12px; }
+@media (max-width: 760px) { .phone { grid-template-columns: 1fr; } .phone img { max-width: 260px; } }
 
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; }
 .gallery figure { margin: 0; }
@@ -131,6 +138,7 @@ footer p { margin-bottom: 6px; }
   <nav>
     <a href="#features">Features</a>
     <a href="#where">Where worlds live</a>
+    <a href="#old-phone">Old phone as server</a>
     <a href="#download">Download</a>
     <a href="#support">Support</a>
     <a href="https://github.com/dicefoxcreations/AnotherWorldbuilder">GitHub</a>
@@ -191,8 +199,22 @@ footer p { margin-bottom: 6px; }
     <p class="lead">There is no account and no server of the maker. A world lives in one place – and only there, until you move it with one button.</p>
     <div class="places">
       <div class="card"><h3>This device</h3><p>A folder on your computer. Works offline. With the local network switched on, your app hosts the game for your group while it runs.</p><p class="need">You need: nothing.</p></div>
-      <div class="card"><h3>A server</h3><p>Always on, so players can work while the GM's computer is off. The server checks every request against what each player may see.</p><p class="need">You need: AW Server – it comes with the app, or runs in Docker on a NAS, home server or rented one. No NAS? <a href="old-phone-server.html">An old Android phone will do.</a></p></div>
+      <div class="card"><h3>A server</h3><p>Always on, so players can work while the GM's computer is off. The server checks every request against what each player may see.</p><p class="need">You need: AW Server – it comes with the app, or runs in Docker on any NAS, home server or rented server. Or on <a href="#old-phone">an old Android phone</a>.</p></div>
       <div class="card"><h3>Mailboxes</h3><p>For a group that plays apart. The world stays with the GM; each player gets a mailbox in a shared cloud folder and works offline in it.</p><p class="need">You need: a cloud folder you can share.</p></div>
+    </div>
+    <div class="phone" id="old-phone">
+      <div>
+        <h3>Your old phone becomes the group's server</h3>
+        <p>The phone in your drawer can keep your worlds online around the clock. AW Server comes with the Android app: plug the phone in, start the server – and your players read and write between sessions while your computer is off.</p>
+        <ul>
+          <li>Uses little power – far less than a computer or NAS running all day.</li>
+          <li>Silent, small, and its battery bridges a short power cut.</li>
+          <li>No NAS, no rented server, no account.</li>
+          <li>Starts again by itself after a restart; runs only on Wi-Fi.</li>
+        </ul>
+        <div class="buttons" style="margin-bottom:0"><a class="btn primary" href="old-phone-server.html">Step-by-step guide</a></div>
+      </div>
+      <img src="img/phone/04-running.png" width="540" height="586" alt="AW Server on an Android phone: Running, port 7447" loading="lazy">
     </div>
   </div>
 </section>
