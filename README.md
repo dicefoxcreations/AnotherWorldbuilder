@@ -6,8 +6,9 @@
 
 <p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#try-the-example-world">Example world</a> · <a href="source/docs/server-setup.md">Run a server</a> · <a href="source/README.md">Build it yourself</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=HTEKPYALY2VZE"><img src="https://img.shields.io/badge/PayPal-Support-f0b44c?logo=paypal&logoColor=white&labelColor=17130f" alt="PayPal: Support" align="absmiddle"></a></p>
 
-> **In development.** Not meant for real use yet: formats may change,
-> and older worlds are not carried over when they do.
+> **Early version, in active development.** It already works well. Until 1.0, an update
+> can still change how worlds are stored – make a backup now and then
+> (*Options → World → Backups*).
 
 <p align="center"><img src="source/docs/screenshots/world.png" width="820" alt="A world's start page with a map and its places"></p>
 
