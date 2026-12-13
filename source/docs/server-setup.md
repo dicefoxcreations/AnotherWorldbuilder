@@ -5,8 +5,9 @@ proves who they are; the server lets them in where the world says they belong an
 each member what their view and rights allow. One GM is its **admin** and manages it
 from the app.
 
-It is a single static program for x86-64 Linux, also as a Docker image. Any machine
-that runs Docker will do – a NAS, a home server, a small rented server.
+It is a single static program for x86-64 Linux, also as a Docker image. Any x86-64
+machine that runs Docker will do – a NAS of any make (Synology, QNAP, Unraid, TrueNAS …),
+a home server, a small rented server.
 
 **Without Docker:** the same server comes with the app as **AW Server** – on Linux and
 Windows a menu entry of its own (or *Options → Network → Open AW Server*), with a symbol
@@ -90,9 +91,11 @@ seven kept, until the world's GM changes it under *Options → World → Backups
 in `aw-server/backups/` beside the worlds, so the volume holds them too; copy that
 folder elsewhere now and then.
 
-## On a Synology NAS
+## Example: a Synology NAS
 
-Container Manager runs on the x86-64 models (the "+" series).
+On any other NAS with Docker it goes the same way: a folder for the worlds, the image
+`dicefoxcreations/anotherworldbuilder-server`, and the `compose.yaml` above. On a
+Synology, Container Manager runs on the x86-64 models (the "+" series).
 
 1. In File Station, create the folder `docker/aw-server`.
 2. *Container Manager → Registry*: search `anotherworldbuilder`, download

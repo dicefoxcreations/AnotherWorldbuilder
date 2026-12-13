@@ -37,6 +37,9 @@
 - **Writing together**, with visible cursors – see below for the ways to meet.
 - **On Linux, Windows and Android:** the same app everywhere, and the same server
   in it – started as *AW Server* it hosts worlds for the group on its own.
+- **An old phone as your group's server:** the Android phone in your drawer, on its
+  charger, keeps your worlds online around the clock – little power, no noise, no NAS,
+  no account. [Step-by-step guide](https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html)
 
 | | |
 | --- | --- |
@@ -52,7 +55,7 @@ A world lives in one place – and only there, until you move it.
 | Where | What it means | What you need |
 | --- | --- | --- |
 | **This device** | A folder on your computer. Works offline. Offered on the network, your app is the host for your group while it runs. | Nothing. |
-| **A server** | Always on, so players can work while the GM's computer is off. Everyone sees and changes what the world allows them – the server checks every request. | **AW Server**, which comes with the app (a second icon on Android, a menu entry on Linux and Windows), or `aw-server` in Docker – on a NAS, a home server or a rented one. [How to run it](source/docs/server-setup.md) |
+| **A server** | Always on, so players can work while the GM's computer is off. Everyone sees and changes what the world allows them – the server checks every request. | **AW Server**, which comes with the app (a second icon on Android, a menu entry on Linux and Windows), or `aw-server` in Docker – on any NAS, home server or rented server. Or on [an old Android phone](https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html). [How to run it](source/docs/server-setup.md) |
 | **No server: mailboxes** | For a group that plays apart. The world stays with the GM; each player gets a mailbox in a folder your cloud app keeps in step, and works offline in it. | A cloud folder you can share. |
 
 <img src="source/docs/screenshots/move-or-copy.png" width="560" align="right" alt="The Move or copy dialog">
@@ -70,8 +73,7 @@ there, and see only what they may. Offline play is what mailboxes are for.
   network by itself.
 - **Over the internet, directly:** the GM's device gets a code; players enter it.
   A forwarded port or IPv6 makes it reliable; often it works without.
-- **Through a server** of your own, as above – no NAS needed, an old Android phone will do:
-  [step-by-step guide](https://dicefoxcreations.github.io/AnotherWorldbuilder/old-phone-server.html).
+- **Through a server** of your own, as above – an old Android phone will do.
 - **Through a shared cloud folder**, with mailboxes.
 
 <br clear="right">
