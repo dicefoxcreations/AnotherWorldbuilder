@@ -4,7 +4,7 @@
 
 <p align="center">The wiki for your worlds and campaigns in tabletop role-playing games –<br>on your computer or phone, with your data, together with your group.</p>
 
-<p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#try-the-example-world">Example world</a> · <a href="source/docs/server-setup.md">Run a server</a> · <a href="source/README.md">Build it yourself</a> · <a href="#support-anotherworldbuilder">Support</a></p>
+<p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="#try-the-example-world">Example world</a> · <a href="source/docs/server-setup.md">Run a server</a> · <a href="source/README.md">Build it yourself</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=HTEKPYALY2VZE"><img src="https://img.shields.io/badge/PayPal-Support-f0b44c?logo=paypal&logoColor=white&labelColor=17130f" alt="PayPal: Support" align="absmiddle"></a></p>
 
 > **In development.** Not meant for real use yet: formats may change,
 > and older worlds are not carried over when they do.
