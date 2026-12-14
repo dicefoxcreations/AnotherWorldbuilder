@@ -764,7 +764,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------
-dbus 1.16.4-1.1 — AFL-2.1 OR GPL-2.0-or-later
+dbus 1.16.6-1.1 — AFL-2.1 OR GPL-2.0-or-later
 https://www.freedesktop.org/wiki/Software/dbus/
 Files: libdbus-1.so.3
 
@@ -7424,7 +7424,7 @@ https://www.freedesktop.org/software/colord/
 Files: libcolord.so.2
 
 ------------------------------------------------------------------------
-libcups 2:2.4.20-2 — Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
+libcups 2:2.4.21-1 — Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause
 https://openprinting.github.io/cups/
 Files: libcups.so.2
 
@@ -7815,7 +7815,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------
-libgcrypt 1.12.4-1.1 — BSD-3-Clause  BSD-3-Clause OR GPL-2.0-only  GPL-2.0-or-later  LGPL-2.0-or-later  LGPL-2.1-or-later  X11  LicenseRef-scancode-public-domain  LicenseRef-OCB1
+libgcrypt 1.12.5-1.1 — BSD-3-Clause  BSD-3-Clause OR GPL-2.0-only  GPL-2.0-or-later  LGPL-2.0-or-later  LGPL-2.1-or-later  X11  LicenseRef-scancode-public-domain  LicenseRef-OCB1
 https://www.gnupg.org
 Files: libgcrypt.so.20
 
@@ -8493,6 +8493,7 @@ with any binary distributions derived from the GNU C Library.
   For files:
   - cipher/cipher-gcm-ppc.c
   - cipher/keccak-amd64-avx512.S
+  - cipher/poly1305-riscv-v.c
 
 #+begin_quote
  Copyright (c) 2006, CRYPTOGAMS by <appro@openssl.org>
@@ -10899,7 +10900,7 @@ dealings in this Software without prior written authorization from Digital
 Equipment Corporation.
 
 ------------------------------------------------------------------------
-libxkbcommon 1.13.2-1.1 — MIT
+libxkbcommon 1.13.3-1.1 — MIT
 https://xkbcommon.org/
 Files: libxkbcommon.so.0
 
@@ -10922,6 +10923,27 @@ BEGINNING OF SOFTWARE COPYRIGHT/LICENSE STATEMENTS:
 
 
 -------------------------------------------------------------------------------
+SPDX full name: ISC License
+SPDX short identifier: ISC
+License text:
+
+Copyright 2023 Justine Alexandra Roberts Tunney
+
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted, provided that the
+above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
+WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+
+-------------------------------------------------------------------------------
 SPDX full name: MIT License
 SPDX short identifier: MIT
 License text:
@@ -10931,13 +10953,16 @@ Copyright © 2009-2012, 2016 Daniel Stone <daniel@fooishbar.org>
 Copyright © 2012-2014, 2020-2022, 2025 Ran Benita <ran@unusedvar.com>
 Copyright © 2010-2012, 2016 Intel Corporation
 Copyright © 2013-2015, 2018-2020 Red Hat, Inc.
-Copyright © 2023-2024 Pierre Le Marre <dev@wismill.eu>
+Copyright © 2023-2026 Pierre Le Marre <dev@wismill.eu>
 Copyright (c) 1991, Oracle and/or its affiliates.
 Copyright © 2008-2011 Kristian Høgsberg
 Copyright © 2010 Francisco Jerez <currojerez@riseup.net>
 Copyright © 2012 Collabora, Ltd.
 Copyright © 2015 Kazunobu Kuriyama <kazunobu.kuriyama@nifty.com>
 Copyright (C) 2011 Joseph Adams <joeyadams3.14159@gmail.com>
+Copyright (c) 2014-2021 Steven G. Johnson, Jiahao Chen, Peter Colberg,
+Tony Kelman, Scott P. Jones, and other contributors.
+Copyright (c) 2009 Public Software Group e. V., Berlin, Germany
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the "Software"),
@@ -11048,8 +11073,8 @@ OR PERFORMANCE OF THIS SOFTWARE.
 
 
 -------------------------------------------------------------------------------
-SPDX full name: <none>
-SPDX short identifier: LicenseRef-digital-equipment-corporation
+SPDX full name: Historical Permission Notice and Disclaimer
+SPDX short identifier: HPND
 License text:
 
 Copyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts.
@@ -11423,7 +11448,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------
-mpg123 1.33.7-1.1 — LGPL-2.1-only
+mpg123 1.34.1-1.1 — LGPL-2.1-only
 https://mpg123.de/
 Files: libmpg123.so.0
 
@@ -11736,7 +11761,7 @@ https://www.pango.org/
 Files: libpango-1.0.so, libpango-1.0.so.0, libpango-1.0.so.0.5900.0, libpangocairo-1.0.so, libpangocairo-1.0.so.0, libpangocairo-1.0.so.0.5900.0, libpangoft2-1.0.so, libpangoft2-1.0.so.0, libpangoft2-1.0.so.0.5900.0
 
 ------------------------------------------------------------------------
-pcre2 10.49-1.1 — BSD-2-Clause  BSD-3-Clause WITH PCRE2-exception
+pcre2 10.49-2 — BSD-2-Clause  BSD-3-Clause WITH PCRE2-exception
 https://github.com/PCRE2Project/pcre2
 Files: libpcre2-8.so.0
 
@@ -11986,7 +12011,7 @@ Alliance for Open Media Patent License 1.0
       License was issued.
 
 ------------------------------------------------------------------------
-sqlite 3.54.1-2 — LicenseRef-Sqlite
+sqlite 3.55.0-1 — LicenseRef-Sqlite
 https://www.sqlite.org/
 Files: libsqlite3.so.0
 
@@ -19673,7 +19698,7 @@ XZ Utils Licensing
     The contact information is in the README file.
 
 ------------------------------------------------------------------------
-zstd 1.6.0-1 — BSD-3-Clause  GPL-2.0-only
+zstd 1.6.0-2 — BSD-3-Clause  GPL-2.0-only
 https://facebook.github.io/zstd/
 Files: libzstd.so.1
 

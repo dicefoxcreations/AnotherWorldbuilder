@@ -1,21 +1,21 @@
 {
-  "version": "0.3.7",
+  "version": "0.3.8",
   "target": "x86_64-unknown-linux-gnu",
   "portable": false,
   "buildHost": "linux",
-  "commit": "614af29dedd81aac5fb0488d9b6f1e73bffee481",
+  "commit": "5e2149e33506a4dad016e77145b020c1d6e4474b",
   "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
-  "node": "v26.14.0",
+  "node": "v26.15.0",
   "packages": [
     {
-      "name": "AnotherWorldbuilder_0.3.7_amd64.AppImage",
-      "bytes": 149703160,
-      "sha256": "6faa8696aad67b4b5c61249819102d468d77bbca79757c79c7b881380ca74812"
+      "name": "AnotherWorldbuilder_0.3.8_amd64.AppImage",
+      "bytes": 149228024,
+      "sha256": "a535005712e99ac4638fad27ef9c787b67823e9c784c853197830d4142e59df1"
     },
     {
-      "name": "AnotherWorldbuilder_0.3.7_amd64.deb",
-      "bytes": 26991894,
-      "sha256": "8de9dced4ecabb038f2dc8294a7cb837acbee4af7186ace3e2922c4b88af3a2d"
+      "name": "AnotherWorldbuilder_0.3.8_amd64.deb",
+      "bytes": 26573582,
+      "sha256": "bdeb9e2b70347056fcc78d1030dbefb1f03884dee02f5bb4451dad5e0889f0cb"
     }
   ]
 }

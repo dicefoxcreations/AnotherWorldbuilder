@@ -1,2 +1,2 @@
-e1c64cdc343154620fdb4d6356158dc0090688be18d6bad5d0a8695430f1ca3e  aw-server
-57a9c55b68deed359095696abfbbd8ebfccc479bc0d6cd5b4070c52ba8476d9c  aw-server-0.3.2-docker.tar
+ef53734643d44c0e9b7061e7ee7a862cc2ad320ee328a1288660922719cd8295  aw-server
+ca0b8fae0ffa384be16d7ea00efefaadf9096a88f76b28b3b370cb8fa766ef80  aw-server-0.3.8-docker.tar
