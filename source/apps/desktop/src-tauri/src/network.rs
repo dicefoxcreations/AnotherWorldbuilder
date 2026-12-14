@@ -1049,14 +1049,17 @@ async fn bring(store: &Store, code: &str, world: &str, name: &str, dir: &Path, t
     let done = std::sync::atomic::AtomicU64::new(0);
     // Several files at once: each piece waits for its answer, and a world
     // of thousands of pictures would wait thousands of times in a row.
+    // Each lane on the heap: four requests side by side would otherwise make
+    // the task too big for the thread that starts it — Android's JavaBridge
+    // thread overflowed its stack on moving a world onto a server.
     let lane = |n: usize| {
         let (files, done) = (&files, &done);
-        async move {
+        Box::pin(async move {
             for (file, path) in files.iter().skip(n).step_by(LANES) {
                 put_file(store, code, world, file, path, &|n| tell(done.fetch_add(n, std::sync::atomic::Ordering::Relaxed) + n, total)).await?;
             }
             Answer::Ok(())
-        }
+        })
     };
     let (a, b, c, d) = tokio::join!(lane(0), lane(1), lane(2), lane(3));
     a.and(b).and(c).and(d)?;
@@ -1113,14 +1116,15 @@ pub(crate) async fn fetch(store: &Store, code: &str, world: &str, dir: &Path, ta
     std::fs::create_dir_all(dir.join(aw_store::db::MEDIA))?;
     let done = std::sync::atomic::AtomicU64::new(0);
     let got = |n: u64| tell(done.fetch_add(n, std::sync::atomic::Ordering::Relaxed) + n, total);
+    // On the heap, as in `bring`.
     let lane = |n: usize| {
         let (files, got) = (&files, &got);
-        async move {
+        Box::pin(async move {
             for (file, size) in files.iter().skip(n).step_by(LANES) {
                 get_file(store, code, world, file, *size, dir, reuse, got).await?;
             }
             Answer::Ok(())
-        }
+        })
     };
     let (a, b, c, d) = tokio::join!(lane(0), lane(1), lane(2), lane(3));
     a.and(b).and(c).and(d)
