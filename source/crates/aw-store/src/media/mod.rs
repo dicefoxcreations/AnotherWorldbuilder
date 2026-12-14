@@ -158,6 +158,32 @@ pub fn is_id(id: &str) -> bool {
     })
 }
 
+/// The image ids a text or a field names.
+pub fn named_images(text: &str) -> std::collections::BTreeSet<String> {
+    let mut out = std::collections::BTreeSet::new();
+    let mut rest = text;
+    while let Some(at) = rest.find("img:") {
+        let tail = &rest[at..];
+        let end = tail.find(|c: char| !(c.is_ascii_alphanumeric() || c == ':' || c == '-')).unwrap_or(tail.len());
+        if is_id(&tail[..end]) {
+            out.insert(tail[..end].to_string());
+        }
+        rest = &tail[4..];
+    }
+    out
+}
+
+/// The pictures a part shows: those its text and its fields name. Worked
+/// out from what it says, never taken from what was handed in — who may
+/// see a picture is read from this.
+pub fn part_images<'a>(text: &str, fields: impl IntoIterator<Item = &'a serde_json::Value>) -> Vec<String> {
+    let mut named = named_images(text);
+    for value in fields {
+        named.extend(named_images(&value.to_string()));
+    }
+    named.into_iter().collect()
+}
+
 /// How an image is put into a text unless one says otherwise there: who
 /// may see and change it, and what the others see in its place. Empty means
 /// nothing of its own — the image takes the access of where it stands.

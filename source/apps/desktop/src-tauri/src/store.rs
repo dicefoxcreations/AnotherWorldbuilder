@@ -328,6 +328,46 @@ pub fn types_for(templates: Vec<Template>, reader: &Reader) -> Vec<Template> {
         .collect()
 }
 
+/// A type as a supporter saved it — `new`, written over what `types_for`
+/// gave them — with what was not there for them back from `old`, where it
+/// stood: properties, what the infobox shows of them, parts, blocks.
+pub fn with_hidden(old: &Template, mut new: Template, reader: &Reader) -> Template {
+    if reader.is_gm() {
+        return new;
+    }
+    /// Puts each of `old` that `hidden` holds back into `new`, after the one
+    /// before it there.
+    fn restore<T: Clone>(old: &[T], new: &mut Vec<T>, hidden: impl Fn(&T) -> bool, same: impl Fn(&T, &T) -> bool) {
+        for (i, item) in old.iter().enumerate().filter(|(_, item)| hidden(item)) {
+            let after = old[..i].iter().rev().find_map(|b| new.iter().position(|n| same(n, b)));
+            new.insert(after.map_or(0, |a| a + 1), item.clone());
+        }
+    }
+    let sees = |view: &str| reader.allows(view);
+    let gone = |f: &aw_model::template::TemplateField| f.access.as_ref().is_some_and(|a| !sees(&a.view));
+    let hidden: Vec<(String, String)> = old.properties.iter().filter(|f| gone(f)).map(|f| (f.key.clone(), f.label.clone())).collect();
+    restore(&old.properties, &mut new.properties, |f| gone(f), |a, b| a.key == b.key);
+    restore(&old.infobox.show, &mut new.infobox.show, |s| hidden.iter().any(|(k, l)| s.property == *k || s.property == *l), |a, b| a.property == b.property);
+    for block in &old.blocks {
+        let held: Vec<_> = block.parts.iter().filter(|p| !sees(&p.view)).cloned().collect();
+        if held.is_empty() {
+            continue;
+        }
+        match new.blocks.iter_mut().find(|b| b.key == block.key) {
+            Some(now) => restore(&block.parts, &mut now.parts, |p| !sees(&p.view), |a, b| a.key == b.key),
+            // Gone for them, or taken out by them: what they did not see stays.
+            None => {
+                let i = old.blocks.iter().position(|b| b.key == block.key).unwrap_or(0);
+                let after = old.blocks[..i].iter().rev().find_map(|b| new.blocks.iter().position(|n| n.key == b.key));
+                let mut kept = block.clone();
+                kept.parts = held;
+                new.blocks.insert(after.map_or(0, |a| a + 1), kept);
+            }
+        }
+    }
+    new
+}
+
 // --- The store --------------------------------------------------------------
 
 /// The open databases of this process, by the world's folder.
@@ -658,6 +698,12 @@ impl Store {
         self.reader(world_id).is_ok_and(|r| r.is_gm())
     }
 
+    /// Whether the one a command runs for shapes the world: its GM, or a
+    /// supporter — see `Reader::leads`.
+    pub fn leads(&self, world_id: &str) -> bool {
+        self.reader(world_id).is_ok_and(|r| r.leads())
+    }
+
     pub fn load_templates(&self, world_id: &str) -> Result<Vec<Template>> {
         Ok(self.db(world_id)?.types()?)
     }
@@ -773,20 +819,7 @@ impl Store {
     }
 }
 
-/// The image ids a text or a field names.
-pub fn named_images(text: &str) -> std::collections::BTreeSet<String> {
-    let mut out = std::collections::BTreeSet::new();
-    let mut rest = text;
-    while let Some(at) = rest.find("img:") {
-        let tail = &rest[at..];
-        let end = tail.find(|c: char| !(c.is_ascii_alphanumeric() || c == ':' || c == '-')).unwrap_or(tail.len());
-        if aw_store::media::is_id(&tail[..end]) {
-            out.insert(tail[..end].to_string());
-        }
-        rest = &tail[4..];
-    }
-    out
-}
+pub use aw_store::media::named_images;
 
 /// A member of a world as an identity makes them.
 pub fn member_of(identity: &IdentityPublic, role: Role) -> Member {

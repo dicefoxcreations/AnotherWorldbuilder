@@ -450,8 +450,8 @@ export function letsIn(
   return permits(rule.replace(/\bself\b/gi, isSelf ? "all" : "gm"), held);
 }
 
-/** Whether this member may make documents of a type: the GM always, a player where the type says (`create=`). */
-export function mayCreate(world: { isGm: boolean; attributes: string[] }, type: Template | undefined): boolean {
+/** Whether this member may make documents of a type: the GM and supporters always, a player where the type says (`create=`). */
+export function mayCreate(world: { isGm: boolean; leads?: boolean; attributes: string[] }, type: Template | undefined): boolean {
   if (!type || type.group) return false;
-  return world.isGm || (!!type.create?.trim() && permits(type.create, world.attributes));
+  return world.isGm || !!world.leads || (!!type.create?.trim() && permits(type.create, world.attributes));
 }

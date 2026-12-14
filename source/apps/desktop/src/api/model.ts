@@ -34,6 +34,8 @@ export type WorldInfo = {
   folder: string;
   role: Role;
   isGm: boolean;
+  /** Shapes the world: the GM, or a supporter — who edits what they see as the GM does. */
+  leads: boolean;
   attributes: string[];
   members: MemberInfo[];
   articleCount: number;
@@ -49,7 +51,7 @@ export type WorldInfo = {
   colours: Record<string, string>;
   /** Whether players' writing waits for the GM before the others see it. */
   moderated: boolean;
-  /** Versions waiting: for the GM, what players wrote; for a player, their own. */
+  /** Versions waiting: for the GM, what players wrote — for a supporter, what they see of it; for a player, their own. */
   waiting: number;
   /** How many versions of each document stay. */
   versionLimit: number;
@@ -169,7 +171,7 @@ export type ServerState = { worlds: HeldWorld[]; admins: Person[]; worldbuilders
 export type ServerOrder =
   | { kind: "allow" | "refuse" | "block" | "unblock" | "kick"; id: string }
   | { kind: "admin"; id: string; on: boolean }
-  | { kind: "approve" | "remove"; world: string; id: string }
+  | { kind: "approve" | "remove" | "appoint"; world: string; id: string }
   | { kind: "close" | "open" | "delete"; world: string };
 
 /** Where the data lies: the profile (identity, settings) and the worlds. */

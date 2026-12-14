@@ -23,6 +23,7 @@ export const toWorld = (r: Raw): WorldInfo => ({
   folder: r.folder,
   role: r.role,
   isGm: r.is_gm,
+  leads: !!r.is_gm || !!r.supporter,
   attributes: r.attributes ?? [],
   members: ((r.members as Raw[]) ?? []).map(toMember),
   articleCount: r.article_count,

@@ -393,11 +393,11 @@ export function DocumentEditor({
     const typedKey = (k: string) => !!docType?.blocks.some((b) => b.key === k);
     const keeps = (article.order ?? []).some(typedKey);
     const [i, j] = [now.blocks.findIndex((b) => b.key === key), now.blocks.findIndex((b) => b.key === other)];
-    if (world.isGm && !keeps && typedKey(key) && typedKey(other)) {
+    if (world.leads && !keeps && typedKey(key) && typedKey(other)) {
       moveBlock(world.id, templates, article.articleType, key, other, j > i)
         .then((all) => worldData?.onTemplates?.(all))
         .catch(onError);
-    } else if (world.isGm && !keeps && !typedKey(key) && !typedKey(other)) {
+    } else if (world.leads && !keeps && !typedKey(key) && !typedKey(other)) {
       const blocks = [...now.blocks];
       [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
       changeDoc({ ...now, blocks });
@@ -458,7 +458,7 @@ export function DocumentEditor({
     <CodeEditor
       text={text}
       errors={errors}
-      gm={world.isGm}
+      gm={world.leads}
       links={links}
       propsOpen={propsOpen}
       marks={{ kind: kinds.now, ranges: newInCode }}
@@ -566,7 +566,7 @@ export function DocumentEditor({
         <ArticleHead
           icon={typeOf(templates, article.articleType)?.icon || (article.articleType ? "📄" : world.icon)}
           title={
-            world.isGm || mayEditPart(article, "properties") ? (
+            world.leads || mayEditPart(article, "properties") ? (
               <span className={`pick-title${inspecting ? " on" : ""}`} onClick={() => setInspecting(true)} title="Who sees and changes it">
                 {doc.name || article.name}
               </span>
@@ -585,7 +585,7 @@ export function DocumentEditor({
           }
           marks={
             <>
-              {world.isGm || mayEditPart(article, "properties") ? (
+              {world.leads || mayEditPart(article, "properties") ? (
                 <button className={`access-button${inspecting ? " on" : ""}`} onClick={() => setInspecting(true)} title="Who sees and changes it">
                   <AccessLine world={world} view={doc.access.view} edit={doc.access.edit} />
                   {coverLabel(doc.cover) && <span className="chip cover-chip">{coverLabel(doc.cover)}</span>}
@@ -607,12 +607,12 @@ export function DocumentEditor({
             <AccessRows
               world={world}
               value={doc.access}
-              viewOnly={!world.isGm}
-              onChange={(patch) => changeDoc(withAccess(doc, patch, (p) => world.isGm || mayEditPart(article, p.key ?? "")))}
+              viewOnly={!world.leads}
+              onChange={(patch) => changeDoc(withAccess(doc, patch, (p) => world.leads || mayEditPart(article, p.key ?? "")))}
             />
           </InspectorSection>
           {onRetype && <TypeRows world={world} article={article} templates={templates} all={all} onRetype={onRetype} />}
-          {world.isGm && (
+          {world.leads && (
             <InspectorSection title="Cover">
               <CoverRows name={doc.name || article.name} cover={doc.cover} onCover={(cover) => changeDoc({ ...doc, cover })} />
             </InspectorSection>

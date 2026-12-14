@@ -10,7 +10,7 @@
 use super::*;
 use store::WorldDb;
 use aw_sync::world::{Ask, BackupPlan, HeldWorld, Host, Offer, Order, Person, Reply, ServerBackups, ServerState};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
@@ -461,6 +461,17 @@ impl Keeper {
         store::acting_for(&gm.id, f)
     }
 
+    /// Out of every world here they play in. A GM or supporter only their
+    /// GM takes out — turned away, they get none of it.
+    fn take_out_everywhere(&self, id: &str) -> Answer<()> {
+        for world in self.store.held_worlds()? {
+            if self.store.db(&world)?.member(id)?.is_some_and(|m| m.role == Role::Player) {
+                self.as_gm(&world, || remove_member(&self.store, &world, id))?;
+            }
+        }
+        Ok(())
+    }
+
     fn carry_out(&self, order: Order) -> Answer<()> {
         let mut book = self.book()?;
         match order {
@@ -492,6 +503,18 @@ impl Keeper {
                 let request = self.store.db(&world)?.requests()?.into_iter().find(|r| r.id == id).ok_or_else(|| AppError("There is no such request.".into()))?;
                 self.as_gm(&world, || admit(&self.store, &world, card_of(&request)?, Vec::new()))?;
             }
+            Order::Appoint { world, id } => {
+                let db = self.store.db(&world)?;
+                match db.member(&id)? {
+                    None => return Err(AppError("Only a member of the world becomes its GM.".into())),
+                    Some(m) if m.role == Role::Gm => {}
+                    Some(_) => {
+                        // Written in the name of the GM who was — or, gone, of the new one.
+                        let by = self.gm_of(&world)?.map(|g| g.id).unwrap_or_else(|| id.clone());
+                        store::acting_for(&by, || crate::hand_world(&self.store, &world, &id))?;
+                    }
+                }
+            }
             Order::Remove { world, id } => {
                 if self.store.db(&world)?.member(&id)?.is_some_and(|m| m.role != Role::Player) {
                     return Err(AppError("Only players are taken out here — the GM takes out supporters.".into()));
@@ -518,23 +541,19 @@ impl Keeper {
                 return Err(AppError("An admin cannot be turned away.".into()));
             }
             Order::Block { id } => {
+                self.take_out_everywhere(&id)?;
+                book.worldbuilders.retain(|w| w != &id);
+                book.asking.retain(|a| a != &id);
                 if !book.blocked.contains(&id) {
                     book.blocked.push(id);
                 }
             }
             Order::Kick { id } => {
-                if !book.blocked.contains(&id) {
-                    book.blocked.push(id.clone());
-                }
+                self.take_out_everywhere(&id)?;
                 book.worldbuilders.retain(|w| w != &id);
                 book.asking.retain(|a| a != &id);
-                // Out of every world they play in; a GM or supporter only
-                // their GM takes out — turned away, they get none of it.
-                for world in self.store.held_worlds()? {
-                    if self.store.db(&world)?.member(&id)?.is_some_and(|m| m.role == Role::Player) {
-                        self.as_gm(&world, || remove_member(&self.store, &world, &id))?;
-                    }
-                }
+                book.blocked.retain(|b| b != &id);
+                book.users.remove(&id);
             }
             Order::Unblock { id } => book.blocked.retain(|b| b != &id),
         }
@@ -569,7 +588,9 @@ impl Keeper {
             worlds.push(HeldWorld { world: world.clone(), name: name.clone(), gm: String::new(), gm_id: String::new(), bytes: 0, closed: true, requests: Vec::new(), members: Vec::new(), supporters: Vec::new() });
         }
         worlds.sort_by_key(|a| a.name.to_lowercase());
-        let mut users: Vec<Person> = book.users.keys().map(|id| person(id)).collect();
+        // Who came, and who is turned away — whether seen or only named.
+        let ids: BTreeSet<&String> = book.users.keys().chain(book.blocked.iter()).collect();
+        let mut users: Vec<Person> = ids.into_iter().map(|id| person(id)).collect();
         users.sort_by_key(|x| std::cmp::Reverse(x.last));
         Ok(ServerState {
             worlds,

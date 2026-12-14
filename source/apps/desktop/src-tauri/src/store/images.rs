@@ -123,29 +123,33 @@ impl Store {
         self.change_image(world_id, image, |i| i.folder = folder.to_string())
     }
 
-    /// The folders of the gallery — the game master's; nobody else sorts.
+    /// The folders of the gallery — the game master's and the supporters';
+    /// nobody else sorts.
     pub fn gallery_folders(&self, world_id: &str) -> Result<Vec<FolderNode>> {
-        if !self.is_gm(world_id) {
+        if !self.leads(world_id) {
             return Ok(Vec::new());
         }
         Ok(self.db(world_id)?.folders()?.into_iter().map(|f| FolderNode { id: f.id, name: f.name, parent: f.parent }).collect())
     }
 
-    /// Sets the folders of the gallery, as a whole tree — the game master's.
+    /// Sets the folders of the gallery, as a whole tree — the game master's,
+    /// or a supporter's.
     pub fn set_gallery_folders(&self, world_id: &str, folders: Vec<FolderNode>) -> Result<()> {
-        if !self.is_gm(world_id) {
-            return Err(err("Only the GM sorts the gallery."));
+        if !self.leads(world_id) {
+            return Err(err("Only the GM or a supporter sorts the gallery."));
         }
         media::check_folders(&folders).map_err(StoreError::from)?;
         let rows: Vec<Folder> = folders.into_iter().map(|f| Folder { id: f.id, name: f.name, parent: f.parent }).collect();
         Ok(self.db(world_id)?.save_folders(&rows)?)
     }
 
-    /// Changes an image's gallery entry — its uploader's or the game master's.
+    /// Changes an image's gallery entry — its uploader's, the game master's,
+    /// or a supporter's who sees it.
     fn change_image(&self, world_id: &str, image: &str, change: impl FnOnce(&mut Image)) -> Result<()> {
         let db = self.db(world_id)?;
         let mut found = db.image(image)?.ok_or_else(|| err("There is no such image."))?;
-        if !self.is_gm(world_id) && found.uploaded_by != self.actor()? {
+        let supports = self.leads(world_id) && self.sees_image(world_id, &found)?;
+        if !self.is_gm(world_id) && found.uploaded_by != self.actor()? && !supports {
             return Err(err("You may not change this image."));
         }
         change(&mut found);

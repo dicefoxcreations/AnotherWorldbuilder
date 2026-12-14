@@ -149,6 +149,8 @@ impl Member {
 pub struct Reader {
     held: BTreeSet<Attribute>,
     gm: bool,
+    /// A supporter: sees as a player, edits what they see as the GM does.
+    supporter: bool,
     /// Each rule asked about, and the answer: reading a world asks the same
     /// few rules for every document and part, tens of thousands of times.
     asked: std::sync::Arc<Mutex<std::collections::HashMap<String, bool>>>,
@@ -160,7 +162,7 @@ const ASKED: usize = 20_000;
 impl Reader {
     /// The game master: everything.
     pub fn gm() -> Self {
-        Reader { held: [Attribute::All, Attribute::Players, Attribute::Gm].into_iter().collect(), gm: true, asked: Default::default() }
+        Reader { held: [Attribute::All, Attribute::Players, Attribute::Gm].into_iter().collect(), gm: true, supporter: false, asked: Default::default() }
     }
 
     /// A member, with every role they hold.
@@ -173,26 +175,41 @@ impl Reader {
         if let Some(own) = member.own_attribute().and_then(|a| a.parse().ok()) {
             held.insert(own);
         }
-        Reader { held, gm: false, asked: Default::default() }
+        Reader { held, gm: false, supporter: member.role == Role::Supporter, asked: Default::default() }
     }
 
     /// A reader holding exactly these roles — a preview of what a player sees.
     pub fn holding(attributes: &[String]) -> Self {
         let mut held: BTreeSet<Attribute> = [Attribute::All, Attribute::Players].into_iter().collect();
         held.extend(attributes.iter().filter_map(|a| a.parse().ok()));
-        Reader { held, gm: false, asked: Default::default() }
+        Reader { held, gm: false, supporter: false, asked: Default::default() }
     }
 
     pub fn is_gm(&self) -> bool {
         self.gm
     }
 
-    /// What tells two readers apart: two with the same key see the same.
+    /// Whether this reader shapes the world: the GM, or a supporter — who
+    /// does so in what they see.
+    pub fn leads(&self) -> bool {
+        self.gm || self.supporter
+    }
+
+    /// Whether an edit rule lets this reader write — a supporter writes
+    /// whatever they see, whatever the rule.
+    pub fn may_write(&self, rule: &str) -> bool {
+        self.supporter || self.allows(rule)
+    }
+
+    /// What tells two readers apart: two with the same key see and may
+    /// change the same.
     pub fn key(&self) -> String {
         if self.gm {
             return "gm".into();
         }
-        self.held.iter().map(|a| a.to_string()).collect::<Vec<_>>().join(" ")
+        let held = self.held.iter().map(|a| a.to_string()).collect::<Vec<_>>().join(" ");
+        // What they may change differs: a supporter's answers are their own.
+        if self.supporter { format!("supporter {held}") } else { held }
     }
 
     /// Whether a rule lets this reader in. What does not read is the game
@@ -217,8 +234,10 @@ impl Reader {
         self.allows(&access.view)
     }
 
+    /// Whether this reader may change what has this access: who sees it and
+    /// may edit it — or a supporter, who sees it.
     pub fn may_edit(&self, access: &Access) -> bool {
-        self.allows(&access.view) && self.allows(&access.edit)
+        self.allows(&access.view) && self.may_write(&access.edit)
     }
 }
 
@@ -593,7 +612,38 @@ impl WorldDb {
         if format != FORMAT {
             return Err(format!("world format {format}, this app reads {FORMAT}").into());
         }
+        db.index_images()?;
         Ok(db)
+    }
+
+    /// On each opening: every part's pictures as its text and fields name
+    /// them. The list is only an index of what the part says — who may see a
+    /// picture is read from it — so it is held to that wherever the world
+    /// comes from: an older app, a backup, a package. Before 0.3.8 a document
+    /// made with a picture in a property could keep an empty list.
+    fn index_images(&self) -> Result<()> {
+        let mut conn = self.conn();
+        let tx = conn.transaction()?;
+        let parts: Vec<(String, String, String, String, String)> = tx
+            .prepare("SELECT document, id, text, fields, images FROM layers WHERE text LIKE '%img:%' OR fields LIKE '%img:%' OR images != '[]'")?
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)))?
+            .collect::<std::result::Result<_, _>>()?;
+        let mut fixed = 0;
+        for (document, id, text, fields, images) in parts {
+            let fields: serde_json::Map<String, serde_json::Value> = from_json(&fields);
+            let now = crate::media::part_images(&text, fields.values());
+            if from_json::<Vec<String>>(&images) != now {
+                tx.execute("UPDATE layers SET images = ?1 WHERE document = ?2 AND id = ?3", params![json(&now)?, document, id])?;
+                fixed += 1;
+            }
+        }
+        if fixed == 0 {
+            return Ok(());
+        }
+        tx.commit()?;
+        drop(conn);
+        self.changed_all();
+        Ok(())
     }
 
     fn open_at(dir: &Path) -> Result<Self> {
@@ -971,12 +1021,14 @@ impl WorldDb {
         )?;
         tx.execute("DELETE FROM layers WHERE document = ?1", [&doc.id])?;
         for (i, l) in doc.layers.iter().enumerate() {
+            // The pictures as the part names them — whatever list came with it.
+            let images = crate::media::part_images(&l.text, l.fields.values());
             tx.execute(
                 "INSERT INTO layers(document, id, position, base, section, title, view, edit, text, fields, images)
                  VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
                 params![
                     doc.id, l.id, i as i64, l.base, l.section, l.title, l.access.view, l.access.edit,
-                    l.text, json(&l.fields)?, json(&l.images)?
+                    l.text, json(&l.fields)?, json(&images)?
                 ],
             )?;
         }

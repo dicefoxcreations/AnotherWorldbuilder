@@ -107,14 +107,14 @@ export function SectionAccess({
   /** Which parts this reader may edit — who is not the GM sets who sees those. */
   mayEdit?: (key: string) => boolean;
 }) {
-  const shown = block.parts.map((part, p) => ({ part, p })).filter(({ part }) => world.isGm || mayEdit?.(part.key));
+  const shown = block.parts.map((part, p) => ({ part, p })).filter(({ part }) => world.leads || mayEdit?.(part.key));
   if (shown.length === 0) return null;
   return (
     <InspectorSection title="Access">
       {shown.map(({ part, p }) => (
         <div key={part.key} className="section-access">
           {block.parts.length > 1 && <span className="small muted">Part {p + 1}</span>}
-          <AccessRows world={world} value={part} viewOnly={!world.isGm} onChange={(patch) => onPart(p, patch)} />
+          <AccessRows world={world} value={part} viewOnly={!world.leads} onChange={(patch) => onPart(p, patch)} />
         </div>
       ))}
     </InspectorSection>
@@ -131,10 +131,10 @@ export function SectionAccess({
  */
 export function AccessSection({ attrs, onAttrs }: { attrs?: ImageAttrs; onAttrs?: (next: ImageAttrs) => void }) {
   const at = useContext(PartAccessContext);
-  if (!at || (!at.world.isGm && !at.editor)) return null;
+  if (!at || (!at.world.leads && !at.editor)) return null;
   const { world, part, onPart } = at;
   // An editor who is not the GM: who sees the part — the GM's device sets it.
-  if (!world.isGm) {
+  if (!world.leads) {
     return (
       <InspectorSection title="Access — this part">
         <AccessRows world={world} value={part} viewOnly onChange={onPart} />

@@ -25,7 +25,8 @@ export function TransferArea({
   return (
     <div className="type-page transfer">
       <h2>Transfer</h2>
-      <ExportPart world={world} templates={templates} articles={articles} onError={onError} />
+      {/* The whole world goes out: the GM's. */}
+      {world.isGm && <ExportPart world={world} templates={templates} articles={articles} onError={onError} />}
       <ImportPart world={world} onImported={onImported} onError={onError} />
     </div>
   );

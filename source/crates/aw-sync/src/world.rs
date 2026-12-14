@@ -159,14 +159,19 @@ pub enum Order {
     Approve { world: String, id: String },
     /// Takes a player out of a world.
     Remove { world: String, id: String },
+    /// Makes a member of a world its GM — whoever was is a player of it.
+    /// For a world whose GM is gone.
+    Appoint { world: String, id: String },
     /// Nobody gets it any more, its GM neither; it stays as it is.
     Close { world: String },
     Open { world: String },
     /// A closed world, gone from the server — it stays closed.
     Delete { world: String },
-    /// Turned away, whatever they ask.
+    /// Turned away, whatever they ask, and taken out of every world here
+    /// they play in — until let back.
     Block { id: String },
-    /// Turned away, and taken out of every world here they play in.
+    /// Out of every world here they play in, their roles here gone, and off
+    /// the list — not turned away: they may come again.
     Kick { id: String },
     Unblock { id: String },
 }

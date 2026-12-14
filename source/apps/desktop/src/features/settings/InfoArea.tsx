@@ -14,7 +14,7 @@ export function InfoArea({
   return (
     <div className="type-page">
       <h2>{world.name}</h2>
-      {world.isGm && (
+      {world.leads && (
         <div className="line">
           <IconPicker
             value={world.icon}

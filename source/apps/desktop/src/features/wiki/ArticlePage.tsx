@@ -254,7 +254,7 @@ export function ArticlePage({
   const previewing = !!reading?.previewing;
   const offered = (block: TemplateBlock) =>
     !glance &&
-    (!world.isGm || previewing) &&
+    (!world.leads || previewing) &&
     (!!article.startable?.includes(block.key) || (partsOf.get(block.key) ?? []).some((l) => l.mayEdit));
   // A block of the type, as far as this reader can open it. A part this
   // reader could not open has no layer here — then it is missing, and the
@@ -600,7 +600,7 @@ export function DeleteDocument({
 }) {
   const [remove, setRemove] = useState(false);
   // Whoever may edit it may delete it — into the trash, for the GM to bring back.
-  if (!(world.isGm || permits(article.edit, world.attributes)) || pageOwner(templates, world.home, article)) return null;
+  if (!(world.leads || permits(article.edit, world.attributes)) || pageOwner(templates, world.home, article)) return null;
   return (
     <>
       <DeleteButton what={article.name} onClick={() => setRemove(true)} />

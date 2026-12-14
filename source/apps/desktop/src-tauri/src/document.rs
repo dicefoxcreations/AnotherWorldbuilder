@@ -1458,8 +1458,8 @@ impl Changing {
 /// may edit it sets both; the GM is never shut out — a rule they change
 /// that does not let everyone in lets the GM in too. Unchanged, it stays as
 /// it was.
-fn changed_access(gm: bool, reader: &Reader, wanted: &Access, was: &(String, String), what: &str) -> Answer<Access> {
-    if wanted.view == was.0 && wanted.edit == was.1 || gm {
+fn changed_access(leads: bool, reader: &Reader, wanted: &Access, was: &(String, String), what: &str) -> Answer<Access> {
+    if wanted.view == was.0 && wanted.edit == was.1 || leads {
         return Ok(wanted.clone());
     }
     if !reader.allows(&was.1) {
@@ -1503,7 +1503,8 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
     if let Some(e) = read.errors.first() {
         return Err(AppError(if e.line > 0 { format!("Line {}: {}", e.line, e.text) } else { e.text.clone() }));
     }
-    let gm = reader.is_gm();
+    // The GM shapes a document as a whole; a supporter too, in what they see.
+    let leads = reader.leads();
     let id = opened.id.clone();
     let mut doc = Changing::new(&opened.doc);
 
@@ -1547,7 +1548,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
         .collect();
     // An order that holds the type's sections too keeps them where they are.
     let stored_order = own_order(&base_content.fields);
-    let reorder = gm && order != stored_order.iter().filter(|k| !typed(k)).cloned().collect::<Vec<_>>() && order.len() > 1;
+    let reorder = leads && order != stored_order.iter().filter(|k| !typed(k)).cloned().collect::<Vec<_>>() && order.len() > 1;
     let order = if stored_order.iter().any(|k| typed(k)) {
         let mut own = order.iter();
         let mut merged: Vec<String> = stored_order.iter().filter_map(|k| if typed(k) { Some(k.clone()) } else { own.next().cloned() }).collect();
@@ -1556,7 +1557,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
     } else {
         order
     };
-    if renamed && !reader.allows(&opened.shape.defaults.edit) {
+    if renamed && !reader.may_write(&opened.shape.defaults.edit) {
         return Err(AppError("You may not rename this document.".into()));
     }
     if renamed || reorder {
@@ -1570,7 +1571,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
             }
             // The base is the GM's to change; renaming is whoever may edit the document.
             let base_id = opened.layer_id(*base_index).to_string();
-            let edit_rule = reader.allows(&opened.shape.defaults.edit);
+            let edit_rule = reader.may_write(&opened.shape.defaults.edit);
             if edit_rule {
                 let as_gm = Reader::gm();
                 doc.write(&as_gm, &base_id, &was, &wanted)?;
@@ -1586,7 +1587,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
             access.edit = edit;
         }
     }
-    let access = &changed_access(gm, &reader, &access, &was, "this document")?;
+    let access = &changed_access(leads, &reader, &access, &was, "this document")?;
     if access.view != was.0 || access.edit != was.1 {
         doc.set_access(opened.layer_id(*base_index), &access.view, &access.edit)?;
     }
@@ -1594,8 +1595,12 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
     // --- The cover: the GM's -----------------------------------------------
     let cover = read.document.cover.as_ref();
     if cover != opened.text.cover.as_ref() {
-        if !gm {
+        if !leads {
             return Err(AppError("Only the GM can give a document a cover.".into()));
+        }
+        // One not there for a supporter is not theirs to replace.
+        if opened.layer(store::COVER).is_none() && opened.doc.layers.iter().any(|l| l.section == store::COVER) {
+            return Err(AppError("This document's cover is not there for you — the GM changes it.".into()));
         }
         match (opened.layer(store::COVER), cover) {
             (Some((_, i, _)), Some(c)) => {
@@ -1638,7 +1643,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
     let infobox = read.document.infobox.clone().unwrap_or_else(|| access.clone());
     if let Some((_, i, content)) = opened.layer(INFOBOX_SECTION) {
         let was = seen_access(*i).map(|c| (c.own, c.edit)).unwrap_or((content.own.clone(), content.edit.clone()));
-        let infobox = changed_access(gm, &reader, &infobox, &was, "the infobox")?;
+        let infobox = changed_access(leads, &reader, &infobox, &was, "the infobox")?;
         if infobox.view != was.0 || infobox.edit != was.1 {
             doc.set_access(opened.layer_id(*i), &infobox.view, &infobox.edit)?;
         }
@@ -1653,7 +1658,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
             }
             None => {
                 // An infobox given access of its own keeps it, even before it holds anything.
-                let kept = section == INFOBOX_SECTION && read.document.infobox.is_some() && gm;
+                let kept = section == INFOBOX_SECTION && read.document.infobox.is_some() && leads;
                 if values.is_empty() && !kept {
                     continue;
                 }
@@ -1665,7 +1670,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
                 };
                 let (view, edit) = (crate::own_view(&view, &id, &opened.article_type), crate::own_view(&edit, &id, &opened.article_type));
                 // Who may edit the infobox may give the document its first values.
-                if !gm && !reader.may_edit(&store::Access { view: view.clone(), edit: edit.clone() }) {
+                if !leads && !reader.may_edit(&store::Access { view: view.clone(), edit: edit.clone() }) {
                     return Err(AppError("You may not give this document properties.".into()));
                 }
                 doc.add(section, view, edit, Plain { fields: values.into_iter().collect(), ..Plain::default() })?;
@@ -1712,7 +1717,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
                         doc.write(&reader, opened.layer_id(*i), &was, &wanted)?;
                     }
                     let was = seen_access(*i).map(|c| (c.own, c.edit)).unwrap_or((content.own.clone(), content.edit.clone()));
-                    let wanted = changed_access(gm, &reader, &Access { view: part.view.clone(), edit: part.edit.clone() }, &was, "this part")?;
+                    let wanted = changed_access(leads, &reader, &Access { view: part.view.clone(), edit: part.edit.clone() }, &was, "this part")?;
                     if wanted.view != was.0 || wanted.edit != was.1 {
                         doc.set_access(opened.layer_id(*i), &wanted.view, &wanted.edit)?;
                     }
@@ -1735,7 +1740,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
                     // A part as its type sets it out is written by whoever may
                     // edit it; one with access of its own is the GM's.
                     let as_set_out = as_typed.is_some() && !own_access && reader.may_edit(&store::Access { view: part.view.clone(), edit: part.edit.clone() });
-                    if !gm && !as_set_out {
+                    if !leads && !as_set_out {
                         return Err(AppError("Only the GM can add a part with access of its own.".into()));
                     }
                     let mut fields = BTreeMap::new();
@@ -1756,7 +1761,7 @@ pub(crate) fn save(store: &Store, world: &str, article: &str, text: &str, base: 
         .filter(|(s, i, _)| !beside_text(s) && !kept.contains(s) && base.contains_key(opened.layer_id(*i)))
         .map(|(_, i, _)| opened.layer_id(*i).to_string())
         .collect();
-    if !removed.is_empty() && !gm {
+    if !removed.is_empty() && !leads {
         return Err(AppError("Only the GM can remove a part.".into()));
     }
     for layer in &removed {
@@ -1972,7 +1977,7 @@ fn may_arrange(opened: &Opened, reader: &Reader, block: Option<&str>) -> Answer<
         Some((_, _, content)) => reader.may_edit(&store::Access { view: content.own.clone(), edit: content.edit.clone() }),
         None => opened.set_out.get(key).is_some_and(|a| reader.may_edit(&store::Access { view: a.view.clone(), edit: a.edit.clone() })),
     });
-    if !reader.allows(&opened.shape.defaults.edit) || !section {
+    if !reader.may_write(&opened.shape.defaults.edit) || !section {
         return Err(AppError("You may not arrange this document.".into()));
     }
     Ok(())
@@ -2133,7 +2138,7 @@ fn set_field(store: &Store, world: &str, article: &str, field: &str, value: Opti
         let stored = opened.doc.layers[opened.base.0].access.clone();
         if let Some(edit) = parents_edit(store, world, &opened, &now, &stored.edit)? {
             let was = (stored.view.clone(), stored.edit.clone());
-            let access = changed_access(opened.gm, &reader, &Access { view: stored.view.clone(), edit }, &was, "this document")?;
+            let access = changed_access(reader.leads(), &reader, &Access { view: stored.view.clone(), edit }, &was, "this document")?;
             for layer in opened.doc.layers.iter().filter(|l| l.base || l.access == stored) {
                 doc.set_access(&layer.id, &access.view, &access.edit)?;
             }
@@ -2477,7 +2482,7 @@ pub(crate) mod history {
                     for k in before.fields.keys().filter(|k| !after.fields.contains_key(*k)) {
                         plain.fields.remove(k);
                     }
-                    plain.images = after.images.clone();
+                    plain.images = aw_store::media::part_images(&plain.text, plain.fields.values());
                     plain.into_layer(now);
                     if before.access != after.access {
                         now.access = after.access.clone();
@@ -2598,7 +2603,7 @@ pub(crate) mod history {
             .db(world)?
             .versions(&doc.id)?
             .into_iter()
-            .filter(|v| v.review == "counted" || reader.is_gm() || v.author == me)
+            .filter(|v| v.review == "counted" || reader.leads() || v.author == me)
             .filter_map(|v| v.seen_by(doc, reader).or_else(|| (v.content.layers.is_empty() && v.content.before.is_empty()).then_some(v)))
             .collect();
         out.sort_by_key(|x| std::cmp::Reverse(x.ended));
@@ -2635,7 +2640,7 @@ pub(crate) mod history {
                     structure,
                     overlaps,
                     review: v.review.clone(),
-                    removable: reader.is_gm() && v.review == "counted" && newest.as_deref() != Some(v.session.as_str()),
+                    removable: reader.leads() && v.review == "counted" && newest.as_deref() != Some(v.session.as_str()),
                 }
             })
             .collect())
@@ -2663,7 +2668,7 @@ pub(crate) mod history {
             let Some(part) = names.get(&id) else { continue };
             let before = version.content.before.iter().find(|l| l.id == id);
             let after = version.content.layers.iter().find(|l| l.id == id);
-            let may_revert = opened.doc.layers.iter().find(|l| l.id == id).map(|l| reader.may_edit(&l.access)).unwrap_or_else(|| reader.allows(&opened.shape.defaults.edit));
+            let may_revert = opened.doc.layers.iter().find(|l| l.id == id).map(|l| reader.may_edit(&l.access)).unwrap_or_else(|| reader.may_write(&opened.shape.defaults.edit));
             out.push(PartChange { layer: id, part: part.clone(), before: written(before), after: written(after), may_revert });
         }
         Ok(out)
@@ -2890,13 +2895,24 @@ pub(crate) mod history {
         Ok(done)
     }
 
-    /// The GM's word on a waiting version: taken into the text, or turned down.
+    /// Whether a version is `reader`'s to decide about: the GM's, or a
+    /// supporter's who sees every part it touched.
+    fn open_to(reader: &Reader, version: &store::Version) -> bool {
+        reader.is_gm() || (reader.leads() && version.content.layers.iter().chain(&version.content.before).all(|l| reader.sees(&l.access)))
+    }
+
+    /// The GM's word on a waiting version — or a supporter's: taken into the
+    /// text, or turned down.
     pub(crate) fn verdict_in(store: &Store, world: &str, article: &str, session: &str, accepted: bool) -> Answer<()> {
-        if !store.is_gm(world) {
-            return Err(AppError("Only the GM takes versions in or turns them down.".into()));
+        let reader = store.reader(world)?;
+        if !reader.leads() {
+            return Err(AppError("Only the GM or a supporter takes versions in or turns them down.".into()));
         }
         let db = store.db(world)?;
         let mut version = db.versions(article)?.into_iter().find(|v| v.session == session && v.review == "waiting").ok_or_else(|| AppError("This version does not wait.".into()))?;
+        if !open_to(&reader, &version) {
+            return Err(AppError("Parts of this version are not there for you — the GM decides about it.".into()));
+        }
         if accepted {
             let mut doc = db.document(article)?.ok_or_else(|| AppError("There is no such article.".into()))?;
             apply(&mut doc, &version);
@@ -2922,30 +2938,42 @@ pub(crate) mod history {
         pub to: u64,
     }
 
-    /// The versions waiting: for the GM, everything players wrote; for a
-    /// player, their own — newest first.
+    /// The versions waiting: for the GM, everything players wrote — for a
+    /// supporter, what they see of it; for a player, their own — newest first.
     pub(crate) fn waiting_in(store: &Store, world: &str) -> Answer<Vec<WaitingVersion>> {
         let reader = store.reader(world)?;
         let me = store.actor()?;
         let db = store.db(world)?;
         let mut out = Vec::new();
-        for v in db.waiting((!reader.is_gm()).then_some(me.as_str()))? {
+        for v in db.waiting((!reader.leads()).then_some(me.as_str()))? {
+            // Listed bare: a supporter's are looked at whole.
+            if !reader.is_gm() && reader.leads() {
+                let whole = db.versions(&v.document)?.into_iter().find(|w| w.session == v.session);
+                if !whole.is_some_and(|w| open_to(&reader, &w)) {
+                    continue;
+                }
+            }
             let Some(doc) = db.document(&v.document)? else { continue };
             out.push(WaitingVersion { article: doc.id.clone(), name: doc.name().to_string(), session: v.session, author: author_name(store, world, &v.author), to: v.ended });
         }
         Ok(out)
     }
 
-    /// Deletes a version for good — the GM's. The newest stays, and so does what waits.
+    /// Deletes a version for good — the GM's, or a supporter's who sees all
+    /// it touched. The newest stays, and so does what waits.
     pub(crate) fn version_delete_in(store: &Store, world: &str, article: &str, session: &str) -> Answer<()> {
-        if !store.is_gm(world) {
-            return Err(AppError("Only the GM deletes versions.".into()));
+        let reader = store.reader(world)?;
+        if !reader.leads() {
+            return Err(AppError("Only the GM or a supporter deletes versions.".into()));
         }
         let db = store.db(world)?;
         let mut versions = db.versions(article)?;
         versions.sort_by_key(|x| std::cmp::Reverse(x.ended));
         let newest = versions.iter().find(|v| v.review == "counted").map(|v| v.session.clone());
         let Some(v) = versions.iter().find(|v| v.session == session) else { return Ok(()) };
+        if !open_to(&reader, v) {
+            return Err(AppError("Parts of this version are not there for you — the GM deletes it.".into()));
+        }
         if newest.as_deref() == Some(session) || v.review == "waiting" {
             return Err(AppError("The newest version stays.".into()));
         }

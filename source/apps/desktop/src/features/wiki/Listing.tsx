@@ -187,7 +187,7 @@ function ListingOf({ node }: { node: ListingNode }) {
     !!self &&
     !every &&
     !node.when?.trim() &&
-    (editing ? editing.may(field.key) : data.world.isGm || self.layers.some((l) => isProperties(l.section) && l.mayEdit));
+    (editing ? editing.may(field.key) : data.world.leads || self.layers.some((l) => isProperties(l.section) && l.mayEdit));
   // While writing, each pick's own number is changed right in the list.
   const counter =
     editing && field?.kind === "reference" && field.count && !node.when?.trim() && editing.may(field.key)
@@ -297,10 +297,10 @@ function ListingOf({ node }: { node: ListingNode }) {
   const attrs = data.world.attributes;
   const mayMake = fits && making && !data.previewing && mayCreate(data.world, backType);
   const mayChangeBack =
-    !!back && (data.world.isGm || (!data.previewing && !!back.access && permits(back.access.view, attrs) && permits(back.access.edit, attrs)));
-  const mayBack = fits && (making ? data.world.isGm : !!back!.multiple && mayChangeBack);
+    !!back && (data.world.leads || (!data.previewing && !!back.access && permits(back.access.view, attrs) && permits(back.access.edit, attrs)));
+  const mayBack = fits && (making ? data.world.leads : !!back!.multiple && mayChangeBack);
   const mayLetGo = (a: ArticleView) =>
-    fits && (making ? data.world.isGm || (!data.previewing && permits(a.edit, attrs)) : mayBack);
+    fits && (making ? data.world.leads || (!data.previewing && permits(a.edit, attrs)) : mayBack);
   const letGo = (a: ArticleView) =>
     mayLetGo(a) ? (
       <span

@@ -91,9 +91,9 @@ export function PlayersArea({
   }, [world.id, world.isGm, world.supporter, world.requests]);
   // `world.waiting` changes when a version comes in or is decided.
   useEffect(() => {
-    if (!world.isGm) return;
+    if (!world.leads) return;
     api.waitingVersions(world.id).then(setWaiting).catch(onError);
-  }, [world.id, world.isGm, world.waiting]);
+  }, [world.id, world.leads, world.waiting]);
 
   const run = async (step: Promise<unknown>) => {
     try {
@@ -159,6 +159,44 @@ export function PlayersArea({
     />
   );
 
+  // Review: the GM's and the supporters'.
+  const review = (
+    <>
+      <label className="switch-row">
+        <input
+          type="checkbox"
+          checked={world.moderated}
+          onChange={(e) => run(api.worldModerationSet(world.id, e.target.checked))}
+        />
+        <span>
+          <strong>Review changes</strong>
+          <small className="small">What players write waits for the GM or a supporter before the others see it.</small>
+        </span>
+      </label>
+
+      {waiting.length > 0 && (
+        <>
+          <h3>Waiting for review</h3>
+          <ul className="members large">
+            {waiting.map((w) => (
+              <li key={w.session}>
+                <div>
+                  <strong>{w.name}</strong>
+                  <small className="small">
+                    {w.author} · {when(w.to)}
+                  </small>
+                </div>
+                <button className="compact" onClick={() => onOpen(w.article)}>
+                  Open
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+
   // A supporter sees the members as the GM does: gives players roles, takes them out.
   const supporting = !world.isGm && world.supporter && world.members.some((m) => m.id !== me.id);
 
@@ -209,6 +247,7 @@ export function PlayersArea({
               );
             })}
         </ul>
+        {world.supporter && review}
         {asking}
         {removeDialog}
         {world.supporter && (
@@ -237,38 +276,7 @@ export function PlayersArea({
     <div className="type-page">
       <h2>Players</h2>
 
-      <label className="switch-row">
-        <input
-          type="checkbox"
-          checked={world.moderated}
-          onChange={(e) => run(api.worldModerationSet(world.id, e.target.checked))}
-        />
-        <span>
-          <strong>Review changes</strong>
-          <small className="small">What players write waits for you before the others see it.</small>
-        </span>
-      </label>
-
-      {waiting.length > 0 && (
-        <>
-          <h3>Waiting for review</h3>
-          <ul className="members large">
-            {waiting.map((w) => (
-              <li key={w.session}>
-                <div>
-                  <strong>{w.name}</strong>
-                  <small className="small">
-                    {w.author} · {when(w.to)}
-                  </small>
-                </div>
-                <button className="compact" onClick={() => onOpen(w.article)}>
-                  Open
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      {review}
 
       {asking}
 

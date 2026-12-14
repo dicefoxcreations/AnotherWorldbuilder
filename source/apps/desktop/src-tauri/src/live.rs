@@ -274,10 +274,10 @@ pub async fn dice_log_clear(app: tauri::AppHandle, world: String) -> Answer<Dice
     Ok(log)
 }
 
-/// The clearing roll, for everyone in the world — the GM's.
+/// The clearing roll, for everyone in the world — the GM's or a supporter's.
 pub(crate) fn dice_clear_in(store: &Store, world: &str) -> Answer<()> {
-    if !store.is_gm(world) {
-        return Err(AppError("Only the GM clears the log.".into()));
+    if !store.leads(world) {
+        return Err(AppError("Only the GM or a supporter clears the log.".into()));
     }
     let (me, name) = who(store, world)?;
     let at = store::now();

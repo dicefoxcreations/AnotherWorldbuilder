@@ -43,7 +43,7 @@ export function ArticleArea(props: {
 }) {
   // Made here at once: then it is written in the editor every document has.
   // A player's is made with the type's access — filled in its form first.
-  return props.world.isGm ? <QuickArticle {...props} /> : <NewArticle {...props} />;
+  return props.world.leads ? <QuickArticle {...props} /> : <NewArticle {...props} />;
 }
 
 /**
@@ -250,7 +250,7 @@ function NewArticle({
 
     // A player's new document goes to the GM's device, which makes it —
     // here it is theirs at once, under the id it will have.
-    if (!world.isGm) {
+    if (!world.leads) {
       api
         .articlePropose(world.id, articleType, slugify(name), name, layers)
         .then((id) => onDone(id))

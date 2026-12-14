@@ -157,7 +157,7 @@ export function PartEditor({
     const holder = sideBarOwner();
     // Only a section of several parts has a part's own access to set; one
     // of a single part sets it on the section.
-    if (((world.isGm && removable) || editor) && !inspecting && !dismissed && !chosenSection && !holder?.startsWith("versions:")) setInspecting(true);
+    if (((world.leads && removable) || editor) && !inspecting && !dismissed && !chosenSection && !holder?.startsWith("versions:")) setInspecting(true);
   };
   return (
     <PartAccessContext.Provider value={{ world, part, title, alone, onPart, onRemove: removable ? onRemove : undefined, editor }}>
@@ -165,7 +165,7 @@ export function PartEditor({
       className={`block-part${guarded ? " guarded" : ""}${inspecting ? " inspected" : ""}`}
     >
       {region && (
-        <RegionAccess world={world} view={part.view} edit={part.edit} docView={docAccess.view} docEdit={docAccess.edit} onClick={world.isGm || editor ? () => (setDismissed(false), setInspecting(true)) : undefined} />
+        <RegionAccess world={world} view={part.view} edit={part.edit} docView={docAccess.view} docEdit={docAccess.edit} onClick={world.leads || editor ? () => (setDismissed(false), setInspecting(true)) : undefined} />
       )}
       {inspecting && (
         <Inspector title={title ? `Part · ${title}` : "Part"} onClose={() => (setInspecting(false), setDismissed(true))}>
@@ -331,7 +331,7 @@ function PartFlow({
   /** The chosen section's place in the text, marked. */
   section?: { start: number; end: number } | null;
 }) {
-  const bricks = useBricks(world.isGm, text, onText, links, flow);
+  const bricks = useBricks(world.leads, text, onText, links, flow);
   const { ref: _unused, ...handlers } = bricks.props;
   void _unused;
   // A link as it is read: the name it names — or its own text — and grey where it leads nowhere.

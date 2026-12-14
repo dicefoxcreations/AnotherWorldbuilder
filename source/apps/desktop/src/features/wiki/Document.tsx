@@ -100,7 +100,7 @@ export function DocumentPage({
   // The editor holds the whole document — a preview only reads, or it would
   // show what the preview hides.
   const previewing = !!useWorldData()?.previewing;
-  const canEdit = !previewing && (world.isGm || article.layers.some((l) => l.mayEdit));
+  const canEdit = !previewing && (world.leads || article.layers.some((l) => l.mayEdit));
   // Previewing: whether the one previewed could write here — shown, not pressed.
   const theyMayEdit = previewing && article.layers.some((l) => l.mayEdit);
   // Just made: it opens for writing.
@@ -252,7 +252,7 @@ export function DocumentPage({
       chosen={chosen}
       fresh={fresh}
       mayRevert={version.mayRevert}
-      gm={world.isGm}
+      gm={world.leads}
       onChosen={setChosen}
       onRevert={(s) => act(api.versionRevert(world.id, article.id, s, session))}
       onVerdict={(s, accepted) => act(api.versionVerdict(world.id, article.id, s, accepted))}

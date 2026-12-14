@@ -585,7 +585,7 @@ const SIDES: ["left" | "top" | "right" | "bottom", string, string][] = [
  */
 function ItemAccess({ item, onChange }: { item: MapAccess; onChange: (next: MapAccess) => void }) {
   const at = useContext(PartAccessContext);
-  if (!at || !at.world.isGm) return null;
+  if (!at || !at.world.leads) return null;
   if (!item.view)
     return (
       <InspectorSection title="Access">

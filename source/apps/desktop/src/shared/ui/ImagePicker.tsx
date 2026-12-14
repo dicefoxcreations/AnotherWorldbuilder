@@ -40,7 +40,7 @@ export function ImagePicker({
 
   const data = useWorldData();
   const near = useContext(CurrentDocument);
-  const gm = !!data?.world.isGm && !data.previewing;
+  const gm = !!data?.world.leads && !data.previewing;
   const [folders, setFolders] = useState<FolderNode[]>([]);
   // The folder one looks into — empty: the top.
   const [at, setAt] = useState("");

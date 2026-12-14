@@ -383,7 +383,7 @@ function DicePanel({
         <button className={`chip${everyone ? " on" : ""}`} onClick={onEveryone} title="Who sees your rolls">
           {everyone ? "Everyone" : "Only me"}
         </button>
-        {world.isGm && log.rolls.length > 0 && (
+        {world.leads && log.rolls.length > 0 && (
           <button className="danger compact" onClick={onClear} title="Clears the log here and for everyone in the session">
             Clear log
           </button>

@@ -290,7 +290,7 @@ export function CalendarArea({ world, onChanged, onError }: { world: WorldInfo; 
   // Only a calendar that really changed replaces the draft — not the same one loaded again.
   const saved = JSON.stringify(world.calendar);
   useEffect(() => setDraft(JSON.parse(saved)), [saved]);
-  const gm = world.isGm;
+  const gm = world.leads;
   const changed = JSON.stringify(draft) !== saved;
   const setEra = (at: number, part: Partial<Era>) => setDraft((c) => ({ ...c, eras: c.eras.map((e, i) => (i === at ? { ...e, ...part } : e)) }));
   const wrong = problem(draft);

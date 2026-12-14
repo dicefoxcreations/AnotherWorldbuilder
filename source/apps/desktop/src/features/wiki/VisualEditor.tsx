@@ -438,8 +438,8 @@ export function VisualEditor({
     // The GM sets up every section; a player the ones they may write in —
     // of a section the type sets out only who sees their part.
     const writes = block.parts.some((p) => mayEditPart(article, p.key));
-    const pickable = (world.isGm || writes) && (own || !!ownerOf(templates, article.articleType, block.key));
-    const below = !pickable || !world.isGm
+    const pickable = (world.leads || writes) && (own || !!ownerOf(templates, article.articleType, block.key));
+    const below = !pickable || !world.leads
       ? null
       : own
         ? () => ownSectionBelow(block.key)
@@ -483,7 +483,7 @@ export function VisualEditor({
         })()
       }
       onMove={
-        world.isGm && pickable && !own
+        world.leads && pickable && !own
           ? (key, after) =>
               moveBlock(world.id, templates, article.articleType, key, block.key, after)
                 .then((all) => {
@@ -502,7 +502,7 @@ export function VisualEditor({
           ) : (
             <div key={part.key}>
               {/* Only from the last part: what follows it would stand before the new sections. */}
-              <CutSections.Provider value={own && world.isGm && pickable && p === block.parts.length - 1 ? (text, level) => cutSections(b, p, text, level) : null}>
+              <CutSections.Provider value={own && world.leads && pickable && p === block.parts.length - 1 ? (text, level) => cutSections(b, p, text, level) : null}>
               <PartEditor
                 world={world}
                 part={part}
@@ -514,10 +514,10 @@ export function VisualEditor({
                   // The first part's stands at the section's title.
                   p > 0 && !(samePolicy(part.view, doc.access.view) && samePolicy(part.edit, doc.access.edit))
                 }
-                removable={world.isGm && block.parts.length > 1}
-                onSplit={world.isGm ? (start, end) => splitPart(b, p, start, end) : undefined}
-                onJoinAbove={world.isGm && p > 0 ? () => joinAbove(b, p) : undefined}
-                editor={!world.isGm && mayEditPart(article, part.key)}
+                removable={world.leads && block.parts.length > 1}
+                onSplit={world.leads ? (start, end) => splitPart(b, p, start, end) : undefined}
+                onJoinAbove={world.leads && p > 0 ? () => joinAbove(b, p) : undefined}
+                editor={!world.leads && mayEditPart(article, part.key)}
                 links={links}
                 carets={carets(part.key)}
                 marks={{ kind: marks.kind, ranges: marks.of(part.key) }}
@@ -563,8 +563,8 @@ export function VisualEditor({
           templates={templates}
           articleType={article.articleType}
           block={pickedBlock}
-          ofType={world.isGm}
-          arrange={world.isGm ? undefined : arranging(lookOf(pickedBlock, article))}
+          ofType={world.leads}
+          arrange={world.leads ? undefined : arranging(lookOf(pickedBlock, article))}
           onClose={() => setPicked(null)}
           onAdded={setPicked}
           access={(() => {
@@ -579,7 +579,7 @@ export function VisualEditor({
           block={pickedOwn}
           doc={doc}
           own={(key) => !typed(key)}
-          arrange={world.isGm ? undefined : arranging(pickedOwn)}
+          arrange={world.leads ? undefined : arranging(pickedOwn)}
           onDoc={onDoc}
           onBelow={() => ownSectionBelow(pickedOwn.key)}
           onClose={() => setPicked(null)}

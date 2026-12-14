@@ -133,7 +133,8 @@ pub struct WorldInfo {
     pub colours: std::collections::BTreeMap<String, String>,
     /// Whether players' writing waits for the GM before the others see it.
     pub moderated: bool,
-    /// Versions waiting: for the GM, what players wrote; for a player, their own.
+    /// Versions waiting: for the GM, what players wrote — for a supporter,
+    /// what they see of it; for a player, their own.
     pub waiting: usize,
     /// How many versions of each document stay.
     pub version_limit: u32,
@@ -357,7 +358,11 @@ fn world_info(store: &Store, meta: &WorldMeta) -> Result<WorldInfo, AppError> {
     let manages = is_gm || supporter;
     let db = store.db(&id)?;
     let network = store.load_network()?;
-    let waiting = db.waiting_count((!is_gm).then_some(me.as_str()))?;
+    // A supporter's: what they may decide about — counted only where there is any.
+    let waiting = match db.waiting_count((!is_gm).then_some(me.as_str()))? {
+        _ if supporter && db.waiting_count(None)? > 0 => document::waiting_in(store, &id)?.len(),
+        n => n,
+    };
     Ok(WorldInfo {
         name: meta.name.clone(),
         icon: meta.icon.clone(),
@@ -435,6 +440,16 @@ fn must_be_gm(store: &Store, world: &str, what: &str) -> Answer<()> {
         Ok(())
     } else {
         Err(AppError(format!("Only the GM {what}.")))
+    }
+}
+
+/// Whether the one a command runs for shapes the world — its GM, or a
+/// supporter — or says why not.
+fn must_lead(store: &Store, world: &str, what: &str) -> Answer<()> {
+    if store.leads(world) {
+        Ok(())
+    } else {
+        Err(AppError(format!("Only the GM or a supporter {what}.")))
     }
 }
 
@@ -913,7 +928,7 @@ pub(crate) fn member_replace_in(store: &Store, world: String, old: String, new: 
 }
 
 pub(crate) fn replace_member(store: &Store, world: &str, old: &str, new: &str) -> Answer<()> {
-    must_be_gm(store, world, "gives a player a new id")?;
+    must_lead(store, world, "gives a player a new id")?;
     let new = new.trim();
     if !is_player_id(new) {
         return Err(AppError("That is no player id. It is the whole id — id: and 16 characters.".into()));
@@ -980,7 +995,7 @@ fn world_moderation_set(app: tauri::AppHandle, world: String, on: bool) -> Answe
 
 /// `world_moderation_set` for whom the store is given.
 pub(crate) fn world_moderation_set_in(store: &Store, world: String, on: bool) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "decides about review")?;
+    must_lead(store, &world, "decides about review")?;
     store.set_setting(&world, "moderated", &on)?;
     // What waits for review stands in its author's view, or no longer.
     store.db(&world)?.changed_all();
@@ -996,7 +1011,7 @@ fn world_versions_set(app: tauri::AppHandle, world: String, max: u32) -> Answer<
 
 /// `world_versions_set` for whom the store is given.
 pub(crate) fn world_versions_set_in(store: &Store, world: String, max: u32) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "decides how many versions stay")?;
+    must_lead(store, &world, "decides how many versions stay")?;
     if max == 0 {
         return Err(AppError("At least one version stays.".into()));
     }
@@ -1043,7 +1058,7 @@ fn world_listed_set(app: tauri::AppHandle, world: String, listed: bool) -> Answe
 
 /// `world_listed_set` for whom the store is given.
 pub(crate) fn world_listed_set_in(store: &Store, world: String, listed: bool) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "decides who sees the world")?;
+    must_lead(store, &world, "decides who sees the world")?;
     store.set_setting(&world, "listed", &listed)?;
     // Named on the local network now, or no more.
     network::republish();
@@ -1060,7 +1075,7 @@ fn world_dice_set(app: tauri::AppHandle, world: String, sides: Vec<u32>) -> Answ
 
 /// `world_dice_set` for whom the store is given.
 pub(crate) fn world_dice_set_in(store: &Store, world: String, sides: Vec<u32>) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "chooses the world's dice")?;
+    must_lead(store, &world, "chooses the world's dice")?;
     let mut kept: Vec<u32> = Vec::new();
     for n in sides.into_iter().filter(|n| (2..=1000).contains(n)) {
         if !kept.contains(&n) {
@@ -1094,7 +1109,12 @@ fn navigation_set(app: tauri::AppHandle, world: String, entries: Vec<aw_model::n
 
 /// `navigation_set` for whom the store is given.
 pub(crate) fn navigation_set_in(store: &Store, world: String, entries: Vec<aw_model::navigation::NavEntry>) -> Answer<()> {
-    must_be_gm(store, &world, "sets the side bar")?;
+    must_lead(store, &world, "sets the side bar")?;
+    // A supporter set it without the GM's entries: they stay.
+    let entries = match store.navigation(&world)? {
+        Some(old) if !store.is_gm(&world) => aw_model::navigation::with_gm_entries(&old, entries),
+        _ => entries,
+    };
     store.set_navigation(&world, &entries)?;
     Ok(())
 }
@@ -1108,7 +1128,7 @@ fn member_trust_set(app: tauri::AppHandle, world: String, member: String, truste
 
 /// `member_trust_set` for whom the store is given.
 pub(crate) fn member_trust_set_in(store: &Store, world: String, member: String, trusted: bool) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "decides about review")?;
+    must_lead(store, &world, "decides about review")?;
     let db = store.db(&world)?;
     let mut m = db.member(&member)?.ok_or_else(|| AppError("There is no such member.".into()))?;
     m.trusted = trusted;
@@ -1181,7 +1201,7 @@ pub(crate) fn gm_handover_in(store: &Store, world: String, member: Option<String
 }
 
 /// `to` is the world's GM now; whoever was is a player.
-fn hand_world(store: &Store, world: &str, to: &str) -> Answer<()> {
+pub(crate) fn hand_world(store: &Store, world: &str, to: &str) -> Answer<()> {
     let db = store.db(world)?;
     for mut m in db.members()? {
         if m.role == Role::Gm && m.id != to {
@@ -1236,7 +1256,7 @@ fn world_icon_set(app: tauri::AppHandle, world: String, icon: String) -> Answer<
 
 /// `world_icon_set` for whom the store is given.
 pub(crate) fn world_icon_set_in(store: &Store, world: String, icon: String) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "sets the world's icon")?;
+    must_lead(store, &world, "sets the world's icon")?;
     let mut meta = store.load_world_meta(&world)?;
     // One sign as one sees it may be several characters — 🧑‍🚀 is three, a
     // family more: room for any, not for a text.
@@ -1255,7 +1275,7 @@ fn calendar_set(app: tauri::AppHandle, world: String, calendar: WorldCalendar) -
 
 /// `calendar_set` for whom the store is given.
 pub(crate) fn calendar_set_in(store: &Store, world: String, calendar: WorldCalendar) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "sets the calendar")?;
+    must_lead(store, &world, "sets the calendar")?;
     calendar.validate().map_err(AppError::from)?;
     let mut meta = store.load_world_meta(&world)?;
     meta.calendar = calendar;
@@ -1295,7 +1315,7 @@ fn attribute_revoke(app: tauri::AppHandle, world: String, attribute: String) -> 
 
 /// `attribute_revoke` for whom the store is given.
 pub(crate) fn attribute_revoke_in(store: &Store, world: String, attribute: String) -> Answer<u32> {
-    must_be_gm(store, &world, "takes roles away")?;
+    must_lead(store, &world, "takes roles away")?;
     let made: Vec<String> = store.setting(&world, "roles", Vec::<String>::new())?;
     store.set_setting(&world, "roles", &made.into_iter().filter(|a| *a != attribute).collect::<Vec<_>>())?;
     let db = store.db(&world)?;
@@ -1399,7 +1419,7 @@ fn default_documents(template: &mut Template, known: &document::Known, to_ids: b
 /// Saves a type — a new one together with its page. A renamed one takes its
 /// page and every text that names it along: the name is one.
 fn save_template(store: &Store, world: &str, mut template: Template) -> Answer<Vec<Template>> {
-    must_be_gm(store, world, "changes types")?;
+    must_lead(store, world, "changes types")?;
     // Normalise before checking: a new type gets its id here.
     template.normalize();
     template.validate().map_err(AppError::from)?;
@@ -1418,6 +1438,12 @@ fn save_template(store: &Store, world: &str, mut template: Template) -> Answer<V
         block.new = document::types_as(known, &block.new, true);
     }
     default_documents(&mut template, known, true);
+    // A supporter saved the type as they see it: what they do not see stays.
+    let reader = store.reader(world)?;
+    if let Some(stored) = all.iter().find(|t| t.id == template.id) {
+        template = store::with_hidden(stored, template, &reader);
+        template.validate().map_err(AppError::from)?;
+    }
 
     // Supertype and inherited parent field can only be checked among the
     // others.
@@ -1474,8 +1500,15 @@ fn template_delete(app: tauri::AppHandle, world: String, slug: String) -> Answer
 
 /// Deletes a type — and its page with it.
 fn delete_template(store: &Store, world: &str, slug: &str) -> Answer<Vec<Template>> {
-    must_be_gm(store, world, "deletes types")?;
+    must_lead(store, world, "deletes types")?;
     let mut all = store.load_templates(world)?;
+    // What a supporter does not see of it is not theirs to delete.
+    let reader = store.reader(world)?;
+    if let Some(t) = all.iter().find(|t| t.id == slug) {
+        if store::types_for(vec![t.clone()], &reader).first() != Some(t) {
+            return Err(AppError("Parts of this type are not there for you — the GM deletes it.".into()));
+        }
+    }
     // A type with subtypes stays: they inherit from it, and without it they
     // would silently lose fields and blocks.
     let below: Vec<&str> = all
@@ -1529,8 +1562,9 @@ fn article_create(
 /// `article_create` for whom the store is given.
 pub(crate) fn article_create_in(store: &Store, world: String, article_type: String, slug: String, name: String, visibility: String, layers: Vec<NewLayer>) -> Answer<String> {
     // A player makes what their type lets them — with the access the type
-    // gives, not one of their own (`propose_document`).
-    if !store.reader(&world)?.is_gm() {
+    // gives, not one of their own (`propose_document`). A supporter makes
+    // as the GM does.
+    if !store.reader(&world)?.leads() {
         return propose_document(store, &world, article_type, slug, name, layers);
     }
     let layers = names_stored(store, &world, &article_type, layers)?;
@@ -1580,7 +1614,7 @@ pub(crate) fn propose_document(store: &Store, world: &str, article_type: String,
         .find(|t| t.id == article_type && !t.group)
         .ok_or_else(|| AppError("There is no such type to make a document of.".into()))?;
     let reader = store.reader(world)?;
-    let allowed = reader.is_gm() || (!own.create.trim().is_empty() && reader.allows(&own.create));
+    let allowed = reader.leads() || (!own.create.trim().is_empty() && reader.allows(&own.create));
     if !allowed {
         return Err(AppError("This type's documents are not yours to make.".into()));
     }
@@ -1705,7 +1739,8 @@ fn create_document_as(
         images: Vec::new(),
     }];
     for (input, view) in layers.into_iter().zip(effective) {
-        let images = store::named_images(&input.text).into_iter().collect();
+        let fields = fields_map(&input.fields);
+        let images = aw_store::media::part_images(&input.text, fields.values());
         all.push(Layer {
             id: new_id(),
             base: false,
@@ -1713,7 +1748,7 @@ fn create_document_as(
             title: input.title,
             access: Access { view: view.to_string(), edit: if input.edit.is_empty() { "gm".into() } else { input.edit } },
             text: input.text,
-            fields: fields_map(&input.fields),
+            fields,
             images,
         });
     }
@@ -1795,8 +1830,9 @@ pub(crate) fn visibility_set_in(store: &Store, world: &str, article: &str, layer
             None => l.base,
         })
         .ok_or_else(|| AppError("There is no such part.".into()))?;
-    // Who may edit a part may say who sees it; the document as a whole is the GM's.
-    let allowed = reader.is_gm() || (!target.base && reader.may_edit(&target.access));
+    // Who may edit a part may say who sees it; the document as a whole is
+    // the GM's — and a supporter's, who sees it.
+    let allowed = reader.is_gm() || ((!target.base || reader.leads()) && reader.may_edit(&target.access));
     if !allowed {
         return Err(AppError("Only the GM or who may edit a part sets who sees it.".into()));
     }
@@ -1812,7 +1848,8 @@ pub(crate) fn visibility_set_in(store: &Store, world: &str, article: &str, layer
 /// had the same access as its document; a section with access of its own
 /// keeps it. The game master's. How many documents changed.
 pub(crate) fn type_access_apply_in(store: &Store, world: &str, article_type: &str, articles: &[String], view: Option<String>, edit: Option<String>) -> Answer<usize> {
-    must_be_gm(store, world, "sets who sees and edits documents")?;
+    must_lead(store, world, "sets who sees and edits documents")?;
+    let reader = store.reader(world)?;
     let db = store.db(world)?;
     let same = |a: &str, b: &str| a == b || a.parse::<Policy>().ok().is_some_and(|a| b.parse::<Policy>().ok() == Some(a));
     let mut changed = 0;
@@ -1822,6 +1859,10 @@ pub(crate) fn type_access_apply_in(store: &Store, world: &str, article_type: &st
             continue;
         }
         let base = doc.base().cloned().ok_or_else(|| AppError("A document without its base.".into()))?;
+        // A supporter's: only what they see.
+        if !reader.sees(&base.access) {
+            continue;
+        }
         let view = view.as_deref().map(|v| own_view(v, id, &doc.doc_type));
         let edit = edit.as_deref().map(|e| own_view(e, id, &doc.doc_type));
         let mut touched = false;
@@ -1882,7 +1923,7 @@ pub(crate) fn article_delete_in(store: &Store, world: String, article: String, c
     // Whoever may edit it may delete it: into the trash, whole, for the GM
     // to bring back or delete for good.
     let reader = store.reader(&world)?;
-    if !reader.is_gm() && !doc.base().is_some_and(|b| reader.allows(&b.access.edit)) {
+    if !reader.is_gm() && !doc.base().is_some_and(|b| reader.allows(&b.access.edit) || (reader.leads() && reader.sees(&b.access))) {
         return Err(AppError("You may not delete this document.".into()));
     }
     let by = store.actor()?;
@@ -1929,7 +1970,7 @@ pub(crate) fn article_type_set_in(store: &Store, world: String, article: String,
         }
     }
     let reader = store.reader(&world)?;
-    let may_make = !target.create.trim().is_empty() && reader.allows(&target.create);
+    let may_make = reader.leads() || (!target.create.trim().is_empty() && reader.allows(&target.create));
     if !reader.is_gm() && !(may_make && doc.base().is_some_and(|b| reader.may_edit(&b.access))) {
         return Err(AppError("You may not make this document one of that type.".into()));
     }
@@ -2090,13 +2131,20 @@ pub(crate) fn view_in(store: &Store, world: String, preview_as: Option<Vec<Strin
     view_with(store, &world, &reader)
 }
 
-/// Which of these documents the world holds already — the GM's question, so
-/// what is there need not be read again elsewhere (the browser's import).
+/// Which of these documents the world holds already — the GM's question, or
+/// a supporter's of what they see, so what is there need not be read again
+/// elsewhere (the browser's import).
 pub(crate) fn documents_known_in(store: &Store, world: &str, ids: Vec<String>) -> Answer<Vec<String>> {
-    if !store.reader(world)?.is_gm() {
-        return Err(AppError("Only the GM asks this.".into()));
+    let reader = store.reader(world)?;
+    if !reader.leads() {
+        return Err(AppError("Only the GM or a supporter asks this.".into()));
     }
-    let held: std::collections::HashSet<String> = store.db(world)?.document_ids()?.into_iter().collect();
+    let db = store.db(world)?;
+    let held: std::collections::HashSet<String> = if reader.is_gm() {
+        db.document_ids()?.into_iter().collect()
+    } else {
+        db.names_for(&reader)?.into_iter().map(|(id, _, _)| id).collect()
+    };
     Ok(ids.into_iter().filter(|id| held.contains(id)).collect())
 }
 

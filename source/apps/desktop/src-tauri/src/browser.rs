@@ -320,13 +320,13 @@ fn worlds(store: &Store) -> Routed {
         .list_worlds()
         .map_err(fail)?
         .into_iter()
-        .filter(|m| store.is_gm(&m.id))
+        .filter(|m| store.leads(&m.id))
         .map(|m| serde_json::json!({ "id": m.id, "name": m.name, "icon": m.icon, "members": m.members.len() }))
         .collect();
     let remote: Vec<String> = store.load_network().map_err(fail)?.remote.into_iter().filter(|(_, r)| !r.asked).map(|(w, _)| w).collect();
     for world in remote {
         if let Ok(info) = tauri::async_runtime::block_on(network::connect(store, &world)) {
-            if info.is_gm {
+            if info.is_gm || info.supporter {
                 led.push(serde_json::json!({ "id": info.id, "name": info.name, "icon": info.icon, "members": info.members.len() }));
             }
         }
@@ -334,22 +334,24 @@ fn worlds(store: &Store) -> Routed {
     Ok(serde_json::Value::Array(led))
 }
 
-/// Whether this device leads a world: here, or on its server.
+/// Whether this device leads a world — as its GM or a supporter: here, or
+/// on its server.
 fn leads(store: &Store, world: &str) -> bool {
     if store.holds(world) {
-        return store.is_gm(world);
+        return store.leads(world);
     }
-    network::remote_of(store, world).is_some() && tauri::async_runtime::block_on(network::connect(store, world)).is_ok_and(|i| i.is_gm)
+    network::remote_of(store, world).is_some() && tauri::async_runtime::block_on(network::connect(store, world)).is_ok_and(|i| i.is_gm || i.supporter)
 }
 
-/// A world's types — so that a package brings only those it lacks, and the
-/// world's own stay as its game master made them.
+/// A world's types, as the one asking sees them — so that a package brings
+/// only those it lacks, and the world's own stay as its game master made them.
 fn types(store: &Store, world: &str) -> Routed {
     if !leads(store, world) {
-        return Err((403, "Only the GM's worlds.".into()));
+        return Err((403, "Only worlds one leads, as GM or supporter.".into()));
     }
     if store.holds(world) {
-        return serde_json::to_value(store.load_templates(world).map_err(|e| (500, e.to_string()))?).map_err(fail);
+        let reader = store.reader(world).map_err(|e| (500, e.to_string()))?;
+        return serde_json::to_value(store.templates_for(world, &reader).map_err(|e| (500, e.to_string()))?).map_err(fail);
     }
     tauri::async_runtime::block_on(network::call(store, world, "templates_types", serde_json::json!({}))).map_err(|e| (500, e.0))
 }
@@ -364,7 +366,7 @@ fn known(store: &Store, body: &[u8]) -> Routed {
     }
     let asked: Asked = serde_json::from_slice(body).map_err(|e| (400, e.to_string()))?;
     if !leads(store, &asked.world) {
-        return Err((403, "Only the GM's worlds.".into()));
+        return Err((403, "Only worlds one leads, as GM or supporter.".into()));
     }
     if store.holds(&asked.world) {
         return serde_json::to_value(crate::documents_known_in(store, &asked.world, asked.ids).map_err(|e| (500, e.0))?).map_err(fail);
@@ -385,7 +387,7 @@ fn take(store: &Store, tell: Tell, from: &str, body: &[u8]) -> Routed {
     }
     let sent: Sent = serde_json::from_slice(body).map_err(|e| (400, e.to_string()))?;
     if !leads(store, &sent.world) {
-        return Err((403, "Only the GM imports.".into()));
+        return Err((403, "Only the GM or a supporter imports.".into()));
     }
     let summary = if store.holds(&sent.world) {
         let progress = |done: usize, total: usize| tell("package-progress", serde_json::json!([done, total]));

@@ -949,7 +949,7 @@ pub fn member_invite(app: tauri::AppHandle, world: String, id: String) -> Answer
 
 /// `member_invite` for whom the store is given.
 pub(crate) fn member_invite_in(store: &Store, world: String, id: String) -> Answer<WorldInfo> {
-    must_be_gm(store, &world, "lets players in ahead of time")?;
+    must_lead(store, &world, "lets players in ahead of time")?;
     let id = id.trim().to_string();
     if !is_player_id(&id) {
         return Err(AppError("That is no player id. It is the whole id — id: and 16 characters.".into()));

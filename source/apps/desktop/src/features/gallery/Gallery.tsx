@@ -73,7 +73,7 @@ export function GalleryArea({ world, onOpen, onError }: { world: WorldInfo; onOp
   const [filter, setFilter] = useState<Filter>("all");
   const [chosen, setChosen] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const gm = world.isGm;
+  const gm = world.leads;
 
   const load = () =>
     Promise.all([api.gallery(world.id), gm ? api.galleryFolders(world.id) : Promise.resolve([])])
@@ -459,7 +459,7 @@ function Detail({
   onClose: () => void;
   onError: (e: unknown) => void;
 }) {
-  const mine = world.isGm || image.own;
+  const mine = world.leads || image.own;
   const [name, setName] = useState(image.name);
   const [standIn, setStandIn] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -495,7 +495,7 @@ function Detail({
           <input value={name} onChange={(e) => setName(e.target.value)} onBlur={rename} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
         </label>
       )}
-      {world.isGm && (
+      {world.leads && (
         <label className="detail-field">
           <small className="small">Folder</small>
           <select value={folder} onChange={(e) => void run(api.imageMove(world.id, image.id, e.target.value))}>
@@ -508,7 +508,7 @@ function Detail({
           </select>
         </label>
       )}
-      {world.isGm && (
+      {world.leads && (
         <div className="detail-field">
           <small className="small">Used in</small>
           {image.usedIn.length > 0 ? (

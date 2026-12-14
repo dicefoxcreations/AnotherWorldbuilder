@@ -108,6 +108,48 @@ pub fn for_players(entries: &[NavEntry]) -> Vec<NavEntry> {
         .collect()
 }
 
+/// A navigation set by someone who received it `for_players` — a supporter:
+/// `new`, with the GM's entries of `old` back where they stood, after the
+/// entry they followed. One whose group is gone stays, at the end.
+pub fn with_gm_entries(old: &[NavEntry], new: Vec<NavEntry>) -> Vec<NavEntry> {
+    fn find<'a>(entries: &'a [NavEntry], id: &str) -> Option<&'a NavEntry> {
+        entries.iter().find_map(|e| if e.id == id { Some(e) } else { find(&e.children, id) })
+    }
+    fn gm_within(entries: &[NavEntry], out: &mut Vec<NavEntry>) {
+        for e in entries {
+            if e.gm {
+                out.push(e.clone());
+            } else {
+                gm_within(&e.children, out);
+            }
+        }
+    }
+    fn merged(old: &[NavEntry], new: Vec<NavEntry>, everywhere: &[NavEntry], orphans: &mut Vec<NavEntry>) -> Vec<NavEntry> {
+        let mut out: Vec<NavEntry> = new
+            .into_iter()
+            .map(|mut e| {
+                if let Some(was) = old.iter().find(|o| o.id == e.id) {
+                    e.children = merged(&was.children, std::mem::take(&mut e.children), everywhere, orphans);
+                }
+                e
+            })
+            .collect();
+        for (i, e) in old.iter().enumerate() {
+            if e.gm {
+                let after = old[..i].iter().rev().find_map(|b| out.iter().position(|o| o.id == b.id));
+                out.insert(after.map_or(0, |a| a + 1), e.clone());
+            } else if find(everywhere, &e.id).is_none() {
+                gm_within(&e.children, orphans);
+            }
+        }
+        out
+    }
+    let mut orphans = Vec::new();
+    let mut out = merged(old, new.clone(), &new, &mut orphans);
+    out.extend(orphans);
+    out
+}
+
 #[cfg(test)]
 #[path = "navigation_tests.rs"]
 mod tests;

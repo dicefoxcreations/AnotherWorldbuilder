@@ -129,8 +129,8 @@ pub(crate) const IMPORTED: &str = "imported";
 /// the package brings replaces what it brought before — the name, each
 /// part's text, the values it names. What it does not bring stays: parts
 /// of the world's own (campaign notes), other values (who owns an item),
-/// and who sees and changes what.
-fn refreshed(mut now: store::Document, fresh: store::Document) -> store::Document {
+/// and who sees and changes what — and what `reader` may not change.
+fn refreshed(mut now: store::Document, fresh: store::Document, reader: &Reader) -> store::Document {
     let merge = |into: &mut serde_json::Map<String, serde_json::Value>, from: &serde_json::Map<String, serde_json::Value>| {
         for (k, v) in from {
             into.insert(k.clone(), v.clone());
@@ -139,6 +139,8 @@ fn refreshed(mut now: store::Document, fresh: store::Document) -> store::Documen
     for layer in fresh.layers {
         let at = now.layers.iter().position(|l| l.base == layer.base && (layer.base || l.section == layer.section));
         match at {
+            // Not theirs: a supporter's import leaves it as it is.
+            Some(i) if !reader.may_edit(&now.layers[i].access) => {}
             Some(i) => {
                 let held = &mut now.layers[i];
                 held.title = layer.title;
@@ -394,8 +396,9 @@ fn renamed_value(value: &serde_json::Value, ids: &BTreeMap<String, String>) -> s
 /// Takes a package in: types first (one of the same id is replaced), then
 /// images, then the documents not here yet. Reports what it added.
 pub fn import(store: &Store, world: &str, folder: &Path, package: &Package, progress: &dyn Fn(usize, usize)) -> Answer<Summary> {
-    if !store.is_gm(world) {
-        return Err(AppError("Only the GM imports.".into()));
+    let reader = store.reader(world)?;
+    if !reader.leads() {
+        return Err(AppError("Only the GM or a supporter imports.".into()));
     }
     if let Some(calendar) = &package.calendar {
         calendar.validate().map_err(AppError::from)?;
@@ -413,7 +416,8 @@ pub fn import(store: &Store, world: &str, folder: &Path, package: &Package, prog
         let t: Template = serde_json::from_value(renamed_value(&serde_json::to_value(t)?, &ids))?;
         match templates.iter_mut().find(|x| x.id == t.id) {
             // A page the world has stays, unless the package brings its own.
-            Some(slot) => *slot = Template { page: if t.page.is_empty() { slot.page.clone() } else { t.page.clone() }, ..t.clone() },
+            // What a supporter does not see of it stays as it is.
+            Some(slot) => *slot = store::with_hidden(slot, Template { page: if t.page.is_empty() { slot.page.clone() } else { t.page.clone() }, ..t.clone() }, &reader),
             None => templates.push(t.clone()),
         }
         incoming.push(t.id);
@@ -527,8 +531,10 @@ pub fn import(store: &Store, world: &str, folder: &Path, package: &Package, prog
             proposed: false,
         };
         match db.document(&doc.id)?.filter(|_| known.contains(&doc.id)) {
+            // One not there for a supporter stays as it is.
+            Some(held) if !held.base().is_some_and(|b| reader.sees(&b.access)) => {}
             Some(held) => {
-                let now = refreshed(held.clone(), fresh);
+                let now = refreshed(held.clone(), fresh, &reader);
                 if now.layers != held.layers || now.doc_type != held.doc_type {
                     crate::document::history::keep(store, world, &session, held, now)?;
                     updated += 1;
@@ -634,8 +640,8 @@ static TAKING: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// paths the package names.
 pub(crate) fn take_in(store: &Store, world: &str, package: &serde_json::Value, files: &BTreeMap<String, String>, progress: &dyn Fn(usize, usize)) -> Answer<Summary> {
     use base64::Engine;
-    if !store.is_gm(world) {
-        return Err(AppError("Only the GM imports.".into()));
+    if !store.leads(world) {
+        return Err(AppError("Only the GM or a supporter imports.".into()));
     }
     let _one = TAKING.lock().map_err(AppError::from)?;
     let folder = store.profile_dir().join("tmp").join(format!("package-{}", hex::encode(aw_crypto::random_bytes::<6>().map_err(|e| AppError(e.to_string()))?)));

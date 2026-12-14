@@ -79,14 +79,14 @@ export function Options({
   onError: (e: unknown) => void;
 }) {
   // What waits for the GM comes first.
-  const due = world ? world.requests + (world.isGm ? world.waiting : 0) : 0;
+  const due = world ? world.requests + (world.leads ? world.waiting : 0) : 0;
   const update = useUpdates();
   const [area, setArea] = useState<AreaId>(world ? (due > 0 ? "players" : "world") : "network");
-  // In a world: transfer and trash are the GM's. Outside one: what belongs
+  // In a world: transfer is the GM's and the supporters', the trash the GM's. Outside one: what belongs
   // to this device — the dice's look among it. A phone has no browser to
   // link and no keyboard to bind.
   const areas = (world
-    ? AREAS.filter((b) => (b.id !== "transfer" && b.id !== "trash") || world.isGm)
+    ? AREAS.filter((b) => (b.id !== "transfer" || world.leads) && (b.id !== "trash" || world.isGm))
     : AREAS.filter((b) => b.group !== "world" || b.id === "dice").filter((b) => b.id !== "keys"))
     .filter((b) => !isMobile || (b.id !== "keys" && b.id !== "access"));
   const groupOf = (b: (typeof AREAS)[number]) => (world || b.group !== "world" ? GROUPS[b.group] : GROUPS.device);
@@ -137,7 +137,7 @@ export function Options({
           {area === "layout" && <AppearanceArea />}
           {area === "dice" && (
             <DiceArea
-              world={world?.isGm ? <WorldDice world={world} onChanged={onWorldChanged} onError={onError} /> : undefined}
+              world={world?.leads ? <WorldDice world={world} onChanged={onWorldChanged} onError={onError} /> : undefined}
               rolls={world ? <SavedRolls world={world} onError={onError} /> : undefined}
             />
           )}
@@ -170,7 +170,7 @@ export function Options({
               <InfoArea world={world} onChanged={onWorldChanged} onError={onError} />
               <PlaceArea world={world} onChanged={onWorldChanged} onError={onError} />
               <BackupArea world={world} onError={onError} />
-              {world.isGm && <BasicsArea world={world} onChanged={onWorldChanged} onError={onError} />}
+              {world.leads && <BasicsArea world={world} onChanged={onWorldChanged} onError={onError} />}
             </>
           )}
           {world && area === "images" && <GalleryArea world={world} onOpen={onOpen} onError={onError} />}

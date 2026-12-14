@@ -68,7 +68,7 @@ export function OwnSectionSettings({
           <input value={title} placeholder="none" onChange={(e) => setTitle(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
           <ShapeRows block={block} onPatch={patch} part="look" />
           {/* Where it stands among the others, a new one, none: the GM's. */}
-          {!world?.isGm && arrange && (() => {
+          {!world?.leads && arrange && (() => {
             const here = arrange.keys.filter((k) => arrange.placeOf(k) === arrange.placeOf(block.key));
             const i = here.indexOf(block.key);
             const swap = (other: string) => {
@@ -91,7 +91,7 @@ export function OwnSectionSettings({
               </>
             );
           })()}
-          {world?.isGm && (
+          {world?.leads && (
             <>
               <span className="small muted">Order</span>
               <div className="segmented">
@@ -106,7 +106,7 @@ export function OwnSectionSettings({
           )}
           <ShapeRows block={block} onPatch={patch} part="more" />
         </div>
-        {world?.isGm && (
+        {world?.leads && (
           <>
             <button className="compact" onClick={onBelow}>
               <Icon name="add" /> Section below
@@ -233,10 +233,10 @@ export function InfoboxEdit({
     setInspecting(true);
   };
   return (
-    <aside className={`infobox ${box.align} ${style ? "fixed" : box.width} editing${world.isGm ? " pickable" : ""}${inspecting ? " inspected" : ""}`} style={style} onClick={world.isGm ? pick : undefined}>
-      {(world.isGm || access !== doc.access) && (
+    <aside className={`infobox ${box.align} ${style ? "fixed" : box.width} editing${world.leads ? " pickable" : ""}${inspecting ? " inspected" : ""}`} style={style} onClick={world.leads ? pick : undefined}>
+      {(world.leads || access !== doc.access) && (
         <div className="infobox-access">
-          {world.isGm ? (
+          {world.leads ? (
             <button className={`access-button${inspecting ? " on" : ""}`} onClick={() => setInspecting(true)} title="Who sees and changes it">
               <AccessLine world={world} view={access.view} edit={access.edit} />
             </button>

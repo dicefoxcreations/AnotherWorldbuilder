@@ -243,7 +243,8 @@ export const seen = (p: Person) => (p.last ? `seen ${when(p.last * 1000)}` : "no
 /**
  * Everyone who came to a server, with their roles there: admin (the first
  * one stays), worldbuilder. Kicked, someone is out of every world here they
- * play in and turned away — until let back.
+ * play in and off the list — they may come again. Turned away, they get
+ * nothing until let back; those stand apart, folded.
  */
 function ServerUsers({ state, busy, order }: { state: ServerState; busy: boolean; order: (o: ServerOrder) => Promise<void> }) {
   const [adding, setAdding] = useState<string | null>(null);
@@ -258,7 +259,9 @@ function ServerUsers({ state, busy, order }: { state: ServerState; busy: boolean
   const isAdmin = (who: string) => state.admins.some((a) => a.id === who);
   const builds = (who: string) => state.worldbuilders.some((a) => a.id === who);
   const asks = (who: string) => state.asking.some((a) => a.id === who);
-  const people = [...everyone.values()].sort((a, b) => Number(isAdmin(b.id)) - Number(isAdmin(a.id)) || b.last - a.last);
+  const all = [...everyone.values()].sort((a, b) => Number(isAdmin(b.id)) - Number(isAdmin(a.id)) || b.last - a.last);
+  const people = all.filter((p) => !p.blocked);
+  const away = all.filter((p) => p.blocked);
   const add = (role: "admin" | "worldbuilder", who: string) =>
     order(role === "admin" ? { kind: "admin", id: who, on: true } : { kind: "allow", id: who });
   return (
@@ -288,12 +291,13 @@ function ServerUsers({ state, busy, order }: { state: ServerState; busy: boolean
               </span>
             )}
             </span>
-            <small className="small muted">{p.blocked ? "kicked" : p.id === first ? "first admin" : seen(p)}</small>
+            <small className="small muted">{p.id === first ? "first admin" : seen(p)}</small>
           </span>
           {kicking === p.id ? (
             <>
-              <small className="small">Out of every world here, and turned away.</small>
+              <small className="small">Out of every world here and off the list — they may come again. Turned away, they get nothing until let back.</small>
               <button className="danger compact" disabled={busy} onClick={() => void order({ kind: "kick", id: p.id }).then(() => setKicking(null))}>Kick</button>
+              <button className="danger compact" disabled={busy} onClick={() => void order({ kind: "block", id: p.id }).then(() => setKicking(null))}>Turn away</button>
               <button className="compact" onClick={() => setKicking(null)}>Cancel</button>
             </>
           ) : adding === p.id ? (
@@ -302,8 +306,6 @@ function ServerUsers({ state, busy, order }: { state: ServerState; busy: boolean
               {!isAdmin(p.id) && !builds(p.id) && <button className="compact" disabled={busy} onClick={() => void add("worldbuilder", p.id).then(() => setAdding(null))}>Worldbuilder</button>}
               <button className="compact" onClick={() => setAdding(null)}>Cancel</button>
             </>
-          ) : p.blocked ? (
-            <button className="compact" disabled={busy} onClick={() => void order({ kind: "unblock", id: p.id })}>Let back</button>
           ) : (
             !isAdmin(p.id) && (
               <>
@@ -314,6 +316,20 @@ function ServerUsers({ state, busy, order }: { state: ServerState; busy: boolean
           )}
         </div>
       ))}
+      {away.length > 0 && (
+        <details className="server-away">
+          <summary className="small muted">Turned away ({away.length})</summary>
+          {away.map((p) => (
+            <div key={p.id} className="server-row">
+              <span className="grow">
+                <strong>{p.name || p.id}</strong> <small className="small muted">{seen(p)}</small>
+              </span>
+              <button className="compact" disabled={busy} onClick={() => void order({ kind: "unblock", id: p.id })}>Let back</button>
+              <button className="compact" disabled={busy} title="Off the list — they may come again" onClick={() => void order({ kind: "kick", id: p.id })}>Forget</button>
+            </div>
+          ))}
+        </details>
+      )}
       <div className="line">
         <input className="grow" value={id} disabled={busy} placeholder="Someone not here yet, by id" onChange={(e) => setId(e.target.value)} />
         <button className="compact" disabled={busy || !id.trim()} onClick={() => void add("worldbuilder", id.trim()).then(() => setId(""))}>Worldbuilder</button>
@@ -326,11 +342,23 @@ function ServerUsers({ state, busy, order }: { state: ServerState; busy: boolean
 /**
  * The worlds on a server, each opened to its people: the GM first, then
  * the supporters, then the players — whom an admin takes out — and who
- * asks to join.
+ * asks to join. A supporter or player the admin may make the GM, for a
+ * world whose GM is gone.
  */
 function ServerWorlds({ state, busy, order, onDelete }: { state: ServerState; busy: boolean; order: (o: ServerOrder) => Promise<void>; onDelete: (w: HeldWorld) => void }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [appointing, setAppointing] = useState<string | null>(null);
   if (state.worlds.length === 0) return <p className="small muted">None yet.</p>;
+  const appoint = (w: HeldWorld, p: Person) =>
+    appointing === `${w.world} ${p.id}` ? (
+      <>
+        <small className="small">{w.gm ? `${w.gm} becomes a player.` : "The world has no GM."}</small>
+        <button className="compact primary" disabled={busy} onClick={() => void order({ kind: "appoint", world: w.world, id: p.id }).then(() => setAppointing(null))}>Make GM</button>
+        <button className="compact" onClick={() => setAppointing(null)}>Cancel</button>
+      </>
+    ) : (
+      <button className="compact" disabled={busy} onClick={() => setAppointing(`${w.world} ${p.id}`)}>Make GM</button>
+    );
   return (
     <>
       {state.worlds.map((w) => {
@@ -369,11 +397,13 @@ function ServerWorlds({ state, busy, order, onDelete }: { state: ServerState; bu
                 {supporters.map((p) => (
                   <li key={p.id}>
                     <strong>{p.name || p.id}</strong> <span className="role-badge">Supporter</span>
+                    {appoint(w, p)}
                   </li>
                 ))}
                 {players.map((p) => (
                   <li key={p.id}>
                     <strong>{p.name || p.id}</strong> <span className="role-badge player">Player</span>
+                    {appoint(w, p)}
                     <button className="compact" disabled={busy} onClick={() => void order({ kind: "remove", world: w.world, id: p.id })}>Take out</button>
                   </li>
                 ))}

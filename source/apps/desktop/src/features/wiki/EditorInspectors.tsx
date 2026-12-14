@@ -117,7 +117,7 @@ export function HeadingInspector({
     <Inspector title={words ? `Heading · ${words}` : "Heading"} onClose={onClose}>
       {access ? (
         <InspectorSection title="Access — this section">
-          <AccessRows world={world} value={access} viewOnly={!world.isGm} onChange={onAccess} />
+          <AccessRows world={world} value={access} viewOnly={!world.leads} onChange={onAccess} />
           {onJoinAbove && (
             <button className="compact ghost" onClick={onJoinAbove}>
               Same access as above

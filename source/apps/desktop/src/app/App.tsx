@@ -663,7 +663,7 @@ export default function App() {
         onError={report}
         onOptions={() => setOptions(true)}
         // Requests waiting: this world's, or on the main menu all of them.
-        waiting={(world ? [world] : worlds).reduce((n, w) => n + w.requests + (w.isGm ? w.waiting : 0), 0)}
+        waiting={(world ? [world] : worlds).reduce((n, w) => n + w.requests + (w.leads ? w.waiting : 0), 0)}
         crumbs={crumbs}
         toolsRef={setTools}
         names={{ articles, templates }}
@@ -708,7 +708,7 @@ export default function App() {
               nav.went();
               go(p);
             }}
-            editable={world.isGm && preview === null}
+            editable={world.leads && preview === null}
             previewing={preview !== null}
             fresh={fresh}
             onError={report}
