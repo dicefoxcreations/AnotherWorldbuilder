@@ -1,15 +1,15 @@
 {
-  "version": "0.3.7",
-  "notes": "The server stays at 0.3.2 — only the app changed.\n\n**New**\n- AI tools connected through *Options → External access* can list a world's images — folder, size and the documents that use each — and delete an image they uploaded themselves in the same session, to undo it. Other images, and one a document uses, they cannot delete.",
-  "pub_date": "2026-12-07T13:09:41.997Z",
+  "version": "0.3.8",
+  "notes": "Update the app and the server together: what is new here needs both at 0.3.8.\n\n**New**\n- Supporters lead the world in what they see: they edit everything that is there for them — also what only the GM edits — make documents of any type, shape types and the side bar, set the world's options, decide about waiting changes they see all of, and import from the browser. What is hidden from them stays hidden and untouched. Naming supporters, handing the world over, deleting or moving it, the trash, backups and export stay the GM's.\n- A server's admin can make a member of a world its GM — for when the GM is gone.\n- A kick takes someone out of every world on the server and off its list; they may ask again. *Turn away* bans; the turned-away are listed apart, to let back or to forget.\n\n**Fixed**\n- A picture in a property (an NPC's portrait, say) did not reach players. Worlds set this right by themselves when they open.\n- Android: moving a world onto a server no longer stops with a crash.",
+  "pub_date": "2026-12-14T09:09:58.674Z",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVNEZFFqeG91elNTNCtDU1dlZmRQeVBTNXh4SmhVSzVKWXlrcUtYMlZFa2VDbk9KODZIbUIvc0NXM0xrRFVJTDRPM25UM0tLZXFUYWxQcmJkR3lSNFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ2NjgwCWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuN19hbWQ2NC5BcHBJbWFnZQowaGZNMWtDWjNiaVpneWlxNXQ1YXBWOWRtTzBxUTRVUE4rd09wZ2liQS93U3UrZTZnb01XQnRxUlNsRW4wYlhkbERmUXVwYUtCOE1KVzdwZ25TMFdEZz09Cg==",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.7/AnotherWorldbuilder_0.3.7_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVVYNVNaTHBCa1BrRDVJdGltVEF0S09HQTBBT2VYZ2VkKzEzWEtsZVZCRldzOWQ3TXAvbU5XSmNrc0JEVy9PcnJxWGxZOTdGbGZYOFd4T0cxM3R5SmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjM4MTM4CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuOF9hbWQ2NC5BcHBJbWFnZQpneWxMY0xBUHByU2FhKytCY2YxR29WR0hxVWJRTy85eUg0V0F5aUNzYkYwZ2o5U3FVUXNPTDFOQlp6VDgrTExiNXRkQURHOFNmMmlVZFNmWkJNVGxEZz09Cg==",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.8/AnotherWorldbuilder_0.3.8_amd64.AppImage"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUWNjOC81K1dGaVNaNFJFOHVqVGNoekJTMVJsS05XMnVVdDd1M0tpRTVuZVZmWlk0RUtRM1F3NVNPOU1sRU0xay94dzF0aEVpQjREMmgzNG1LaFhzeFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ4OTY5CWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuN194NjQtc2V0dXAuZXhlCjF0MVUvQ0JTZTloOGFJUXozdzl3eXExMWlJZW9mMCs2TVlvNlBFYkNsOGZTUmdQVTFhK29UUlhnQjlhNXU1Z2RGeFRPd1ZwV2xTYUxuc1ZqT2oxa0FBPT0K",
-      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.7/AnotherWorldbuilder_0.3.7_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSENHM1k3cFZiUVFlSWdpZkV0S2xOMUpGVm9SQi9sMXQzRUhWckI4YzAvNU83TUVxTlFGejNKWkVmU1RlRllPa1lndit0OGJJZ2NRS2o1NkpERFJ5dllkQ045cWpqRWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjM5MzgxCWZpbGU6QW5vdGhlcldvcmxkYnVpbGRlcl8wLjMuOF94NjQtc2V0dXAuZXhlCnBuTmc5YUtmMjE2VStOaysvbDRrem5NUnRRNzhCL0dZVEVJYmJtd0hxMEN1RXdGVHpOaHpucmgzWmZ5K1dYVlpJOWFiM1VYbm83aDM4MDJxbzVCeURRPT0K",
+      "url": "https://github.com/dicefoxcreations/AnotherWorldbuilder/releases/download/v0.3.8/AnotherWorldbuilder_0.3.8_x64-setup.exe"
     }
   }
 }
